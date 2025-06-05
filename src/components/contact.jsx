@@ -1,0 +1,134 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+
+const ContactSection = () => {
+  return (
+    <section className="bg-gray-200 py-16 md:px-10 px-2">
+      <div className="relative z-10">
+
+        {/* Heading & Subheading Animation */}
+        <motion.div
+          initial={{ y: -50, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+          viewport={{ once: true }}
+        >
+          <h3 className="text-[#154367] text-2xl md:text-4xl font-semibold uppercase text-center">
+            <span className="bg-gradient-to-r from-[#DAA520] via-[#FFD700] to-[#B8860B] bg-clip-text text-transparent font-bold tracking-wider">
+              Let’s Bring Out Your Best Smile
+            </span>
+          </h3>
+          <div className="mt-2 mb-10">
+            <h2 className="text-lg md:text-xl font-bold text-center text-[#154367] leading-snug hidden md:block">
+              Book a consultation or ask us anything—we’re here to help!
+            </h2>
+          </div>
+        </motion.div>
+
+        {/* Main Row */}
+        <div className="flex flex-col md:flex-row gap-10">
+
+          {/* LEFT Side Animation */}
+          <div
+            className="flex-1 text-white flex flex-col gap-6 text-center"
+          >
+            <motion.div
+            initial={{ x: -100, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay:0.2, ease: 'easeOut' }}
+            viewport={{ once: true }} className="bg-black/5 p-5 border-l-4 border-gradient shadow-lg shadow-black/40">
+              <h3 className="text-[#154367] text-xl font-semibold mb-2">📍 Our Clinic</h3>
+              <p className="text-black">Ardent Dental Care</p>
+              <p className="text-black">
+                Shop No. 02, Gr. Floor, Shivalik Apartment, Plot No. 220-221,
+                Sector 6, Nerul, Navi Mumbai, Maharashtra 400706
+              </p>
+            </motion.div>
+
+            <motion.div
+            initial={{ x: -100, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay:0.4, ease: 'easeOut' }}
+            viewport={{ once: true }} className="bg-black/5 p-5 border-l-4 border-gradient shadow-lg shadow-black/40">
+              <h3 className="text-[#154367] text-xl font-semibold mb-2">📞 Contact</h3>
+              <p className="text-black">Phone : +91 80975 92505</p>
+              <p className="text-black">Email : ardentsmile2025@gmail.com</p>
+            </motion.div>
+
+            <motion.div
+            initial={{ x: -100, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay:0.6, ease: 'easeOut' }}
+            viewport={{ once: true }} className="border-l-4 border-gradient bg-[#002733] shadow-lg shadow-black/40">
+              <iframe
+                title="Clinic Location"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.096676694162!2d73.8567!3d18.5204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDMxJzE0LjQiTiA3M8KwNTEnMzUuNyJF!5e0!3m2!1sen!2sin!4v1620653986495!5m2!1sen!2sin"
+                width="100%"
+                height="250"
+                allowFullScreen=""
+                loading="lazy"
+                className="w-full"
+              ></iframe>
+            </motion.div>
+          </div>
+
+          {/* RIGHT: Contact Form Animation */}
+          <motion.div
+            initial={{ x: 100, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+            viewport={{ once: true }}
+            className="flex-1 bg-[#154367] md:px-12 px-6 py-6 border-gradient-left relative [clip-path:polygon(0_0,_100%_0,_100%_calc(100%-20px),_calc(100%-20px)_100%,_0_100%)]"
+          >
+            <div className="flex flex-col">
+              <h3 className="text-[#154367] text-3xl font-semibold uppercase text-center mb-5">
+                <span className="bg-gradient-to-r from-[#DAA520] via-[#FFD700] to-[#B8860B] bg-clip-text text-transparent font-bold">Book Appointment</span>
+              </h3>
+              <input
+                placeholder="Name"
+                type="text"
+                className="w-full bg-black/30 text-[#87a4b6] font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffCC00] transition-all"
+              />
+              <input
+                placeholder="Mobile No."
+                type="email"
+                className="w-full bg-black/30 text-[#87a4b6] font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
+              />
+              <input
+                placeholder="Email"
+                type="email"
+                className="w-full bg-black/30 text-[#87a4b6] font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
+              />
+              <select
+                className="w-full bg-black/30 text-[#87a4b6]/50 font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
+              >
+                <option className="bg-[#0F2F48]" value="" disabled selected>Select an interest</option>
+                <option className="bg-[#0F2F48]" value="general">General Inquiry</option>
+                <option className="bg-[#0F2F48]" value="appointment">Book an Appointment</option>
+                <option className="bg-[#0F2F48]" value="dental-care">Dental Care</option>
+                <option className="bg-[#0F2F48]" value="cosmetic">Cosmetic Dentistry</option>
+                <option className="bg-[#0F2F48]" value="emergency">Emergency Service</option>
+              </select>
+
+              <textarea
+                placeholder="Say Hello"
+                rows={6}
+                className="w-full bg-black/30 text-[#87a4b6] font-bold p-3 mb-4 resize-none outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
+              ></textarea>
+
+              <div className="flex gap-4">
+                <div className="flex-1 filter drop-shadow-[1px_1px_0px_#ffcc00]">
+                  <div className="text-center font-bold text-yellow-500 bg-[#001925] py-2 clip-polygon transition-all hover:bg-yellow-500 hover:text-[#001925] cursor-pointer [clip-path:polygon(0_0,_100%_0,_100%_calc(100%-20px),_calc(100%-20px)_100%,_0_100%)]">
+                    Book An Appointment
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ContactSection;

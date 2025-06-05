@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+.body{
+  background-color: #133C5C !important;
+}
+.custom-shape-divider-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    transform: rotate(180deg); /* Flips the wave */
+}
+
+.custom-shape-divider-bottom svg {
+    position: relative;
+    display: block;
+    width: calc(113% + 1.3px); /* Adjust width if needed */
+    height: 130px;
+}
+
+.custom-shape-divider-bottom .shape-fill {
+    fill: #c2d8f0; /* Adjust color if needed */
+}
+@keyframes waveMove {
+    0% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(-5vw) translateY(0px); } /* Moves slightly up */
+    100% { transform: translateX(0) translateY(0); }
+}
+
+  
+  .custom-shape-divider-bottom svg {
+    animation: waveMove 8s ease-in-out infinite;
+  }
+
+  @media (max-width: 768px) {  /* For tablets & smaller */
+    .custom-shape-divider-bottom svg {
+        height: 80px; /* Reduce height */
+        width: 120%;  /* Slightly extend width */
+    }
+}
+
+@media (max-width: 480px) {  /* For mobile screens */
+    .custom-shape-divider-bottom svg {
+        height: 60px; /* Even smaller height */
+        width: 150%;  /* Increase width to avoid gaps */
+    }
+}
+
+  
+
+.swiper-pagination {
+    background: red !important;
+    height: 30px;
+  }
+        .swiper-pagination-bullet {
+          background-color: white !important;
+          opacity: 0.5;
+          width: 10px;
+          height: 10px;
+          transition: opacity 0.3s ease-in-out;
+        }
+        .swiper-pagination-bullet-active {
+          background-color: #facc15 !important; /* Yellow */
+          opacity: 1;
+          width: 12px;
+          height: 12px;
+        }
+        .slick-dots li {
+          width: 18px;
+          height: 18px;
+        }
+        
+        .slick-dots li button:before {
+          font-size: 12px !important;  /* Increase dot size */
+          width: 18px !important;
+          height: 18px !important;
+          line-height: 18px !important;
+          opacity: 0.7 !important; /* Make unselected dots more visible */
+          color: #facc15 !important; /* yellow-500 */
+          border-radius: 50%;
+          border-color: #1e293b !important;  
+          border:2px !important;
+        }
+        
+        .slick-dots li.slick-active button:before {
+          font-size: 16px !important;  /* Make active dot bigger */
+          color: #1e293b !important; /* slate-900 */
+          opacity: 1 !important;
+          border-color: #facc15 !important;
+          border:2px !important;
+        }
+        
+
+        html {
+          scroll-behavior: smooth;
+        }
+        
+        @layer utilities {
+          .border-gradient {
+            border-width: 5px;
+            border-style: solid;
+            border-image: linear-gradient(
+              to right,
+              #f7e28c,   /* Light gold */
+              #f0c242,   /* Rich gold */
+              #e1ad01,   /* Deep gold */
+              #f0c242,   /* Rich gold again for reflection */
+              #f7e28c    /* Light gold to finish */
+            ) 1;
+          }
+          .border-gradient-left {
+            position: relative;
+             /* Space for the border */
+          }
+          
+          .border-gradient-left::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 10px; /* Thickness of the border */
+            height: 100%;
+            background: linear-gradient(
+              to bottom,
+              #f7e28c,
+              #f0c242,
+              #e1ad01,
+              #f0c242,
+              #f7e28c
+            );
+             /* Optional: to make it soft-edged */
+          }
+
+        }
+
+        
+        /* From Uiverse.io by adamgiebl */
+.uiverse-button {
+  border: none;
+  display: block;
+  position: relative;
+  padding: 0.7em 2.4em;
+  font-size: 18px;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  color: white;
+  z-index: 1;
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.uiverse-button span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  z-index: -1;
+  border: 4px solid rgb(255, 255, 255);
+}
+
+.uiverse-button span::before {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 8%;
+  height: 500%;
+  background: #133C5C;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-60deg);
+  transition: all 0.3s;
+}
+
+.uiverse-button:hover span::before {
+  transform: translate(-50%, -50%) rotate(-90deg);
+  width: 100%;
+  background: white;
+}
+
+.uiverse-button:hover {
+  color: black;
+}
+
+.uiverse-button:active span::before {
+  background: white;
+}
