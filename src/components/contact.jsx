@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 const ContactSection = () => {
   return (
-    <section className="bg-gray-200 py-16 md:px-10 px-2">
+    <section id="contact" className="bg-gray-200 py-16 md:px-10 px-2">
       <div className="relative z-10">
 
         {/* Heading & Subheading Animation */}

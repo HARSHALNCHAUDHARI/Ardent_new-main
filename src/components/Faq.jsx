@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 const Accordion = () => {
   return (
-    <section className="relative z-8 overflow-hidden bg-[#154367] pb-12 md:px-20 px-6 pt-20 dark:bg-dark lg:pb-[90px] lg:pt-[60px]">
+    <section id="faqs" className="relative z-8 overflow-hidden bg-[#154367] pb-12 md:px-20 px-6 pt-20 dark:bg-dark lg:pb-[90px] lg:pt-[60px]">
       <div className="absolute inset-0 z-0">
         <img
           src="/img/star_back.png"

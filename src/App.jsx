@@ -70,7 +70,7 @@ function App() {
       {showScroll && (
         <button
           onClick={scrollToTop}
-          className="fixed md:bottom-6 md:right-6 bottom-3 right-3 bg-[#0C283E] text-yellow-500 p-3 shadow-lg hover:bg-yellow-600 transition z-50 border-gradient"
+          className="fixed md:bottom-6 md:right-6 bottom-3 right-3 bg-[#0C283E] text-yellow-500 p-3 shadow-lg hover:bg-white/40 hover:text-[#154367] transition z-50 border-gradient"
         >
           <FaArrowUp size={20} />
         </button>

@@ -49,7 +49,7 @@ const Testimonials = () => {
   }, [swiperInstance]);
 
   return (
-    <section className="dark:bg-gray-200 dark:text-[#154367] relative py-10">
+    <section id="testimonials" className="dark:bg-gray-200 dark:text-[#154367] relative py-10">
       <div className="relative z-10">
         <motion.h3
           variants={headingVariant}

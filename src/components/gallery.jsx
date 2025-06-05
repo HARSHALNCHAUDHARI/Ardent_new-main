@@ -70,7 +70,7 @@ const PatientGallery = () => {
   }, [swiperInstance]);
 
   return (
-    <section className="relative py-12 px-2 md:px-20 bg-[#154367]">
+    <section id="gallery" className="relative py-12 px-2 md:px-20 bg-[#154367]">
       <div className="absolute inset-0 z-0">
         <img
           src={back}
