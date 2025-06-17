@@ -34,10 +34,51 @@ const cardVariant = {
   },
 };
 
+const testimonialsData = [
+  {
+    name: "Sumit Chavan",
+    image:"/public/img/test2.png",
+    review:
+      "I had an excellent experience at Ardent Smiles. Dr. Vivek Jaiswar is not only highly skilled but also extremely patient and reassuring throughout the treatment. He took the time to explain each step clearly, which really helped ease my anxiety. The clinic is well-maintained, hygienic, and equipped with modern technology. From consultation to follow-up, everything was smooth and professional. Highly recommend for anyone looking for quality dental care.",
+  },
+  {
+    name: "Swapnali Deshmukh",
+    image: "/public/img/test5.png",
+    review:
+      "Dr. Vivek Jaiswar is an exceptionally skilled and compassionate Oral & Maxillofacial Surgeon. He explains procedures clearly and ensures patient comfort throughout complex treatments like wisdom tooth extractions and jaw surgeries. The clinic is modern, hygienic, and the staff is warm and professional. Highly recommended for specialized oral and maxillofacial care!",
+  },
+  {
+    name: "Deepak Shaha",
+    image: "/public/img/test3.png",
+    review:
+      "Dental visits always gave me anxiety, especially with the buzzing tools and long procedures. But my experience at Ardent Smiles completely changed that. The dentist had a calming presence and ensured I was comfortable throughout my root canal. The process was smoother than I imagined, and the follow-up care was excellent too. I finally feel like I’ve found a dental clinic I can trust for the long term.",
+  },
+  {
+    name: "Mansi Deshpande",
+    image: "/public/img/test1.png",
+    review:
+      "Great experience! Dr. Jaiswar’s calm approach and 4+ years of MDS expertise made my treatment smooth and stress-free. Definitely a go-to dentist in Navi Mumbai.",
+  },
+  {
+    name: "Matthew Luke ",
+    image: "/public/img/test4.png",
+    review:
+      "My daughter had been complaining about tooth pain for a few days, so we finally decided to visit a nearby dental clinic in Nerul and that’s how we found Ardent Smiles. Dr. Vivek was fantastic with her, gentle, kind, and extremely professional. He made sure she felt safe and relaxed throughout the entire procedure. It’s rare to find a dentist who can treat both kids and adults with such genuine care. Now, our whole family trusts him for all our dental needs.",
+  },
+];
+
+// Helper to trim review text
+const truncateText = (text, wordLimit = 16) => {
+  const words = text.split(' ');
+  if (words.length <= wordLimit) return text;
+  return words.slice(0, wordLimit).join(' ') + '...';
+};
+
 const Testimonials = () => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
   const [swiperInstance, setSwiperInstance] = useState(null);
+  const [showFullReview, setShowFullReview] = useState(Array(testimonialsData.length).fill(false));
 
   useEffect(() => {
     if (swiperInstance && prevRef.current && nextRef.current) {
@@ -48,13 +89,19 @@ const Testimonials = () => {
     }
   }, [swiperInstance]);
 
+  const toggleReview = (index) => {
+    const updated = [...showFullReview];
+    updated[index] = !updated[index];
+    setShowFullReview(updated);
+  };
+
   return (
     <section id="testimonials" className="dark:bg-gray-200 dark:text-[#154367] relative py-10">
       <div className="relative z-10">
         <motion.h3
           variants={headingVariant}
-           initial="hidden"
-  whileInView="visible"
+          initial="hidden"
+          whileInView="visible"
           className="text-[#154367] text-2xl md:text-4xl font-semibold uppercase text-center"
         >
           <span className="bg-gradient-to-r from-[#DAA520] via-[#FFD700] to-[#B8860B] bg-clip-text text-transparent font-bold tracking-wider">
@@ -64,8 +111,8 @@ const Testimonials = () => {
 
         <motion.h2
           variants={subheadingVariant}
-           initial="hidden"
-  whileInView="visible"
+          initial="hidden"
+          whileInView="visible"
           className="text-lg md:text-xl font-bold text-center text-[#154367] leading-snug hidden md:block mt-2 md:mb-10 mb-5"
         >
           See the Transformation Through Our Patient Success Stories
@@ -73,7 +120,6 @@ const Testimonials = () => {
       </div>
 
       <div className="relative container mx-auto px-4">
-        {/* Left Arrow */}
         <button
           ref={prevRef}
           className="absolute left-0 top-1/2 transform -translate-y-1/2 z-10 p-2 bg-slate-700 rounded-full hover:bg-yellow-500 text-white transition"
@@ -81,7 +127,6 @@ const Testimonials = () => {
           <ChevronLeft size={24} />
         </button>
 
-        {/* Swiper Slider */}
         <Swiper
           modules={[Navigation]}
           spaceBetween={20}
@@ -92,45 +137,62 @@ const Testimonials = () => {
             1024: { slidesPerView: 3 },
           }}
         >
-          {[1, 2, 3, 4].map((num) => (
-            <SwiperSlide key={num}>
-              <motion.div
-                variants={cardVariant}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                className="flex flex-col max-w-sm mx-auto my-6 shadow-lg shadow-black/40 rounded-b-lg"
-              >
-                <div className="px-4 py-12 rounded-t-lg sm:px-8 md:px-12 dark:bg-gray-50">
-                  <p className="relative px-6 py-1 text-lg italic text-center dark:text-[#154367]">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                      className="w-8 h-8 dark:text-[#154367]" viewBox="0 0 512 512">
+          {testimonialsData.map((testimonial, index) => (
+            <SwiperSlide key={index}>
+             <motion.div
+  variants={cardVariant}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true, amount: 0.2 }}
+  className="flex flex-col max-w-sm mx-auto my-6 shadow-lg shadow-black/40 rounded-b-lg"
+>
+  <div className="px-4 py-8 min-h-[270px] rounded-t-lg sm:px-8 md:px-8 dark:bg-gray-50">  {/* ← This line updated */}
+    <p className="relative px-6 py-1 text-lg italic text-center dark:text-[#154367]">
+
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="w-8 h-8 dark:text-[#154367]" viewBox="0 0 512 512">
                       <path d="M232,246.857V16H16V416H54.4ZM48,48H200V233.143L48,377.905Z"></path>
                       <path d="M280,416h38.4L496,246.857V16H280ZM312,48H464V233.143L312,377.905Z"></path>
                     </svg>
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                      className="absolute right-0 w-8 h-8 dark:text-[#154367]" viewBox="0 0 512 512">
+                    {!showFullReview[index] ? (
+                      <>
+                        {truncateText(testimonial.review, 20)}{' '}
+                        <button
+                          onClick={() => toggleReview(index)}
+                          className="text-sm text-[#154367] font-semibold underline hover:text-yellow-600 transition inline"
+                        >
+                          Read More
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        {testimonial.review}{' '}
+                        <button
+                          onClick={() => toggleReview(index)}
+                          className="text-sm text-[#154367] font-semibold underline hover:text-yellow-600 transition inline"
+                        >
+                          Show Less
+                        </button>
+                      </>
+                    )}
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="absolute right-0 w-8 h-8 dark:text-[#154367]" viewBox="0 0 512 512">
                       <path d="M280,185.143V416H496V16H457.6ZM464,384H312V198.857L464,54.1Z"></path>
                       <path d="M232,16H193.6L16,185.143V416H232ZM200,384H48V198.857L200,54.1Z"></path>
                     </svg>
-                  </p>
-                </div>
-                <div className="flex flex-col items-center justify-center p-8 rounded-b-lg dark:bg-[#154367] dark:text-gray-50">
-                  <img
-                    src={`/public/img/Gallery/1.webp`}
-                    alt=""
-                    className="w-20 h-20 mb-2 -mt-16 bg-center bg-cover rounded-full"
-                  />
-                  <p className="text-xl font-semibold leading-tight">Distinctio Animi</p>
-                  <p className="text-sm uppercase">Aliquam illum</p>
-                </div>
-              </motion.div>
+                    </p>
+  </div>
+  <div className="flex flex-col items-center justify-center p-8 rounded-b-lg dark:bg-[#154367] dark:text-gray-50">
+    <img
+      src={testimonial.image}
+      alt={testimonial.name}
+      className="w-20 h-20 mb-2 -mt-16 bg-center bg-cover rounded-full"
+    />
+    <p className="text-xl font-semibold leading-tight">{testimonial.name}</p>
+  </div>
+</motion.div>
             </SwiperSlide>
           ))}
         </Swiper>
 
-        {/* Right Arrow */}
         <button
           ref={nextRef}
           className="absolute right-0 top-1/2 transform -translate-y-1/2 z-10 p-2 bg-slate-700 rounded-full hover:bg-yellow-500 text-white transition"

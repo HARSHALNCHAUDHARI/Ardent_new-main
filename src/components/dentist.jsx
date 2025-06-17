@@ -1,4 +1,4 @@
-import Image from "/public/img/dentist.jpg"; // Replace with your image path
+import Image from "/public/img/dentist.jpeg"; // Replace with your image path
 import { motion } from "framer-motion";
 import React from "react";
 

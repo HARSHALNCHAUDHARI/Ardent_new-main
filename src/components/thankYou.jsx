@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import bgImage from "/public/img/hero.jpeg";
+import bgImage from "/public/img/clinic/clinic3.jpeg";
 
 export default function ThankYou() {
   return (
@@ -8,7 +8,7 @@ export default function ThankYou() {
       className="min-h-screen bg-cover bg-center flex items-center justify-center"
       style={{ backgroundImage: `url(${bgImage})` }} // ✅ fixed path
     >
-      <div className="bg-white/90 p-20 rounded-2xl shadow-2xl text-center max-w-2xl">
+      <div className="bg-white/70 p-20 rounded-2xl shadow-2xl text-center max-w-2xl">
         <h1 className="text-4xl font-bold text-yellow-500 mb-4">Thank you! We've received your request.</h1>
         <p className="text-2xl text-gray-700 mb-6">
         Thank you for choosing Ardent Smiles. We’ll contact you shortly to confirm the

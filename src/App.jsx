@@ -54,7 +54,7 @@ function App() {
               <About />
               <Services />
               <DentistSection />
-              <PatientGallery />
+              {/* <PatientGallery /> */}
               <Testimonials/>
               <Accordion />
               <ContactSection/>

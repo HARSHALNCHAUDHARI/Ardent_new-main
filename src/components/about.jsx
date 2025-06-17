@@ -1,5 +1,8 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import img1 from "/public/img/clinic/about1.jpeg";
+import img2 from "/public/img/clinic/about2.jpeg";
+
 
 const About = () => {
   const leftRef = useRef(null);
@@ -31,18 +34,11 @@ const About = () => {
           <div className="flex-grow border-t border-yellow-500"></div>
         </div>
         <p className="text-black mt-6 text-justify">
-          Ardent Smiles is a trusted dental clinic in Nerul, Navi Mumbai,
-          dedicated to delivering high-quality oral care in a friendly and
-          relaxing environment. Led by <strong>Dr. Vivek Jaiswar</strong>, an
-          experienced Oral & Maxillofacial Surgeon, we offer a wide range of
-          dental treatments including preventive, cosmetic, restorative, and
-          surgical care.
+        Ardent Smiles is a trusted dental clinic in Nerul, Navi Mumbai, dedicated to delivering high-quality oral care in a friendly and relaxing environment. Under the leadership of <strong> Dr. Vivek Jaiswar</strong>, an experienced Oral & Maxillofacial Surgeon, we offer a wide range of dental treatments including preventive, cosmetic, restorative, and surgical care.
+
         </p>
         <p className="text-black mt-4 text-justify">
-          Our clinic is equipped with modern dental equipment and a
-          compassionate team that ensures every patient feels at ease. At Ardent
-          Smiles, we believe in crafting smiles with passion, focusing on
-          personalized care that meets your unique needs and goals.
+        Our clinic is equipped with modern dental equipment and a compassionate team that ensures every patient feels at ease. At Ardent Smiles, we believe in crafting smiles with passion, focusing on personalized care that meets your unique needs and goals. Whether it’s a routine check-up or a more advanced dental procedure, Ardent Smiles is your one-stop destination for reliable and comfortable dental care.
         </p>
         <p className="text-black mt-4 text-justify">
           Whether it’s a routine check-up or a more advanced dental procedure,
@@ -65,14 +61,14 @@ const About = () => {
       >
         <div className="relative w-80 h-52 border-4 border-gradient rounded-md p-3 md:h-130 md:w-100">
           <img
-            src="https://img.freepik.com/free-photo/dental-chair-other-accesorries-used-by-dentist-empty-cabinet-stomatology-cabinet-with-nobody-it-orange-equipment-oral-treatment_482257-12475.jpg?uid=R60856154&ga=GA1.1.1412458065.1733763983&semt=ais_hybrid"
+            src={img1}
             alt="Teamwork"
             className="w-full h-full object-cover rounded-md shadow-lg"
           />
         </div>
         <div className="absolute bottom-[-30px] left-10 border-4 border-gradient rounded-md p-3 hidden md:block">
           <img
-            src="https://img.freepik.com/free-photo/close-up-dentist-instruments_23-2151042932.jpg?uid=R60856154&ga=GA1.1.1412458065.1733763983&semt=ais_hybrid"
+            src={img2}
             alt="Collaboration"
             className="w-64 h-44 object-cover rounded-md shadow-lg md:w-74 md:h-54"
           />
