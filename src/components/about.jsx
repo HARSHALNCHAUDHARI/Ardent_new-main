@@ -1,28 +1,67 @@
-import React, { useRef } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+
 import img1 from "/public/img/clinic/about1.jpeg";
 import img2 from "/public/img/clinic/about2.jpeg";
+import img3 from "/public/img/clinic/clinic1.jpeg";
+import img4 from "/public/img/clinic/clinic2.jpeg";
+import img5 from "/public/img/clinic/clinic3.jpeg";
+import img6 from "/public/img/clinic/clinic4.jpeg";
+import img7 from "/public/img/clinic/clinic5.jpeg";
+import img8 from "/public/img/clinic/clinic6.jpeg";
 
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const About = () => {
   const leftRef = useRef(null);
   const rightRef = useRef(null);
-
   const isLeftInView = useInView(leftRef, { once: true, amount: 0.3 });
   const isRightInView = useInView(rightRef, { once: true, amount: 0.3 });
+
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   return (
     <section
       id="about"
-      className="flex flex-col lg:flex-row items-center justify-between px-5 py-16 md:p-20 mx-auto bg-gray-200"
+      className="flex flex-col lg:flex-row items-center justify-between px-5 py-16 md:p-20 mx-auto bg-gray-200 relative"
     >
-      {/* Left Section - Text Content */}
+      {/* Inline style tag for custom pagination */}
+      <style>
+        {`
+          .custom-mobile-pagination .swiper-pagination-bullet {
+            background-color: #FFD700;
+            width: 10px;
+            height: 10px;
+            opacity: 1;
+            border-radius: 9999px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+          }
+          .custom-mobile-pagination .swiper-pagination-bullet-active {
+            background-color: #B8860B;
+            transform: scale(1.2);
+          }
+        `}
+      </style>
+
+      {/* Heading Section */}
       <motion.div
         ref={leftRef}
         initial={{ opacity: 0, x: -100 }}
         animate={isLeftInView ? { opacity: 1, x: 0 } : {}}
         transition={{ duration: 1, ease: "easeOut" }}
-        className="lg:w-1/2"
+        className="lg:w-1/2 order-1 lg:order-none"
       >
         <div className="flex items-center gap-3 mb-2">
           <div className="flex-grow border-t border-yellow-500"></div>
@@ -33,47 +72,127 @@ const About = () => {
           </h3>
           <div className="flex-grow border-t border-yellow-500"></div>
         </div>
-        <p className="text-black mt-6 text-justify">
-        Ardent Smiles is a trusted dental clinic in Nerul, Navi Mumbai, dedicated to delivering high-quality oral care in a friendly and relaxing environment. Under the leadership of <strong> Dr. Vivek Jaiswar</strong>, an experienced Oral & Maxillofacial Surgeon, we offer a wide range of dental treatments including preventive, cosmetic, restorative, and surgical care.
 
-        </p>
-        <p className="text-black mt-4 text-justify">
-        Our clinic is equipped with modern dental equipment and a compassionate team that ensures every patient feels at ease. At Ardent Smiles, we believe in crafting smiles with passion, focusing on personalized care that meets your unique needs and goals. Whether it’s a routine check-up or a more advanced dental procedure, Ardent Smiles is your one-stop destination for reliable and comfortable dental care.
-        </p>
-        <p className="text-black mt-4 text-justify">
-          Whether it’s a routine check-up or a more advanced dental procedure,
-          Ardent Smiles is your one-stop destination for reliable and
-          comfortable dental care.
-        </p>
-        <p className="text-black mt-4 text-justify">
-          If you’re searching for a trusted dental clinic near me, your search
-          ends here.
-        </p>
+        {/* Desktop Description */}
+        <div className="hidden lg:block mt-6">
+          <p className="text-black mt-6 text-justify">
+            Ardent Smiles is a trusted dental clinic in Nerul, Navi Mumbai,
+            dedicated to delivering high-quality oral care in a friendly and
+            relaxing environment. Under the leadership of{" "}
+            <strong>Dr. Vivek Jaiswar</strong>, an experienced Oral & Maxillofacial
+            Surgeon, we offer a wide range of dental treatments including
+            preventive, cosmetic, restorative, and surgical care.
+          </p>
+          <p className="text-black mt-4 text-justify">
+            Our clinic is equipped with modern dental equipment and a compassionate
+            team that ensures every patient feels at ease. At Ardent Smiles, we
+            believe in crafting smiles with passion, focusing on personalized care
+            that meets your unique needs and goals.
+          </p>
+          <p className="text-black mt-4 text-justify">
+            Whether it’s a routine check-up or a more advanced dental procedure,
+            Ardent Smiles is your one-stop destination for reliable and comfortable
+            dental care.
+          </p>
+          <p className="text-black mt-4 text-justify">
+            If you’re searching for a trusted dental clinic near me, your search
+            ends here.
+          </p>
+        </div>
       </motion.div>
 
-      {/* Right Section - Images with Animation */}
+      {/* Swiper Section */}
       <motion.div
         ref={rightRef}
         initial={{ opacity: 0, x: 100 }}
         animate={isRightInView ? { opacity: 1, x: 0 } : {}}
         transition={{ duration: 1, ease: "easeOut" }}
-        className="lg:w-1/2 flex flex-col items-end mt-10 lg:mt-0 relative"
+        className="lg:w-1/2 order-2 lg:order-none flex flex-col items-center mt-10 lg:mt-0 relative"
       >
-        <div className="relative w-80 h-52 border-4 border-gradient rounded-md p-3 md:h-130 md:w-100">
-          <img
-            src={img1}
-            alt="Teamwork"
-            className="w-full h-full object-cover rounded-md shadow-lg"
-          />
-        </div>
-        <div className="absolute bottom-[-30px] left-10 border-4 border-gradient rounded-md p-3 hidden md:block">
-          <img
-            src={img2}
-            alt="Collaboration"
-            className="w-64 h-44 object-cover rounded-md shadow-lg md:w-74 md:h-54"
-          />
+        <div className="relative w-80 h-52 shadow-black/80 shadow-lg border-4 border-gradient md:h-[580px] md:w-[400px]">
+          <Swiper
+            modules={[Navigation, Pagination, Autoplay]}
+            navigation={
+              !isMobile
+                ? {
+                    nextEl: ".swiper-button-next-custom",
+                    prevEl: ".swiper-button-prev-custom",
+                  }
+                : false
+            }
+            pagination={
+              isMobile
+                ? {
+                    clickable: true,
+                    el: ".custom-mobile-pagination",
+                  }
+                : false
+            }
+            autoplay={isMobile ? { delay: 2500, disableOnInteraction: false } : false}
+            spaceBetween={10}
+            slidesPerView={1}
+            className="w-full h-full rounded-md"
+          >
+            {[img1, img2, img3, img4, img5, img6, img7, img8].map((img, index) => (
+              <SwiperSlide key={index}>
+                <img
+                  src={img}
+                  alt={`Slide ${index + 1}`}
+                  className="w-full h-full object-cover shadow-lg"
+                />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+
+          {/* Desktop Buttons */}
+          {!isMobile && (
+            <>
+              <div className="absolute top-1/2 left-[-40px] transform -translate-y-1/2 z-10 md:left-[-62px]">
+                <button className="swiper-button-prev-custom p-2 bg-slate-700 rounded-full hover:bg-yellow-500 transition">
+                  <ChevronLeft size={24} className="text-white" />
+                </button>
+              </div>
+              <div className="absolute top-1/2 right-[-40px] transform -translate-y-1/2 z-10 md:right-[-62px]">
+                <button className="swiper-button-next-custom p-2 bg-slate-700 rounded-full hover:bg-yellow-500 transition">
+                  <ChevronRight size={24} className="text-white" />
+                </button>
+              </div>
+            </>
+          )}
+
+          {/* Mobile Pagination */}
+          {isMobile && (
+            <div className="custom-mobile-pagination absolute left-1/2 top-full mt-2 transform -translate-x-1/2 z-10 flex gap-2"></div>
+          )}
         </div>
       </motion.div>
+
+      {/* Mobile Description Section */}
+      <div className="lg:hidden order-3 px-2 mt-6">
+        <p className="text-black mt-6 text-justify">
+          Ardent Smiles is a trusted dental clinic in Nerul, Navi Mumbai,
+          dedicated to delivering high-quality oral care in a friendly and
+          relaxing environment. Under the leadership of{" "}
+          <strong>Dr. Vivek Jaiswar</strong>, an experienced Oral & Maxillofacial
+          Surgeon, we offer a wide range of dental treatments including
+          preventive, cosmetic, restorative, and surgical care.
+        </p>
+        <p className="text-black mt-4 text-justify">
+          Our clinic is equipped with modern dental equipment and a compassionate
+          team that ensures every patient feels at ease. At Ardent Smiles, we
+          believe in crafting smiles with passion, focusing on personalized care
+          that meets your unique needs and goals.
+        </p>
+        <p className="text-black mt-4 text-justify">
+          Whether it’s a routine check-up or a more advanced dental procedure,
+          Ardent Smiles is your one-stop destination for reliable and comfortable
+          dental care.
+        </p>
+        <p className="text-black mt-4 text-justify">
+          If you’re searching for a trusted dental clinic near me, your search
+          ends here.
+        </p>
+      </div>
     </section>
   );
 };

@@ -6,6 +6,13 @@ import 'swiper/css/navigation';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+import img1 from "/public/img/test2.png";
+import img2 from "/public/img/test6.jpeg";
+import img3 from "/public/img/test3.png";
+import img4 from "/public/img/test7.jpeg";
+import img5 from "/public/img/test4.png";
+
+
 // Animation Variants
 const headingVariant = {
   hidden: { opacity: 0, y: -50 },
@@ -36,32 +43,32 @@ const cardVariant = {
 
 const testimonialsData = [
   {
-    name: "Sumit Chavan",
-    image:"/public/img/test2.png",
+    name: "Nikhil Patil",
+    image: img1,
     review:
-      "I had an excellent experience at Ardent Smiles. Dr. Vivek Jaiswar is not only highly skilled but also extremely patient and reassuring throughout the treatment. He took the time to explain each step clearly, which really helped ease my anxiety. The clinic is well-maintained, hygienic, and equipped with modern technology. From consultation to follow-up, everything was smooth and professional. Highly recommend for anyone looking for quality dental care.",
+      "I had an amazing experience at Ardent Smiles! From the moment I walked in, I felt completely at ease. The clinic is beautifully designed—calm, clean, and very welcoming. Dr. Vivek Jaiswar is truly the best dentist in Nerul. He took the time to explain my treatment options in detail and made sure I was comfortable every step of the way. I came in with severe tooth pain, and the painless root canal treatment I received was nothing short of excellent. The technology used is very advanced, and the hygiene protocols are top-notch. My sister also had a dental implant at Ardent Smiles, and the results were amazing—natural-looking and completely hassle-free! If you’re looking for a dental clinic in Navi Mumbai that offers expert care, empathy, and affordable treatment, I highly recommend Ardent Smiles.",
   },
   {
-    name: "Swapnali Deshmukh",
-    image: "/public/img/test5.png",
+    name: "Ayushi Mangulkar",
+    image: img2,
     review:
-      "Dr. Vivek Jaiswar is an exceptionally skilled and compassionate Oral & Maxillofacial Surgeon. He explains procedures clearly and ensures patient comfort throughout complex treatments like wisdom tooth extractions and jaw surgeries. The clinic is modern, hygienic, and the staff is warm and professional. Highly recommended for specialized oral and maxillofacial care!",
+      "Absolutely loved my experience at Ardent Dental Clinic!🌟 The staff were super friendly and made me feel at ease. Dr Vivek was knowledgeable, gentle, and explained everything clearly. Highly recommend for top-notch care and a smile you'll love! 😊👍 5/5 stars!",
   },
   {
     name: "Deepak Shaha",
-    image: "/public/img/test3.png",
+    image: img3,
     review:
       "Dental visits always gave me anxiety, especially with the buzzing tools and long procedures. But my experience at Ardent Smiles completely changed that. The dentist had a calming presence and ensured I was comfortable throughout my root canal. The process was smoother than I imagined, and the follow-up care was excellent too. I finally feel like I’ve found a dental clinic I can trust for the long term.",
   },
   {
     name: "Mansi Deshpande",
-    image: "/public/img/test1.png",
+    image: img4,
     review:
       "Great experience! Dr. Jaiswar’s calm approach and 4+ years of MDS expertise made my treatment smooth and stress-free. Definitely a go-to dentist in Navi Mumbai.",
   },
   {
     name: "Matthew Luke ",
-    image: "/public/img/test4.png",
+    image: img5,
     review:
       "My daughter had been complaining about tooth pain for a few days, so we finally decided to visit a nearby dental clinic in Nerul and that’s how we found Ardent Smiles. Dr. Vivek was fantastic with her, gentle, kind, and extremely professional. He made sure she felt safe and relaxed throughout the entire procedure. It’s rare to find a dentist who can treat both kids and adults with such genuine care. Now, our whole family trusts him for all our dental needs.",
   },
