@@ -109,7 +109,7 @@ const About = () => {
         transition={{ duration: 1, ease: "easeOut" }}
         className="lg:w-1/2 order-2 lg:order-none flex flex-col items-center mt-10 lg:mt-0 relative"
       >
-        <div className="relative w-80 h-64 md:h-[580px] md:w-[400px] shadow-black/80 shadow-lg border-4 border-gradient ">
+        <div className="relative w-80 h-110  md:h-[530px] md:w-[400px] shadow-black/80 shadow-lg border-4 border-gradient ">
             <Swiper
               modules={[Navigation, Pagination, Autoplay]}
               navigation={
@@ -165,7 +165,7 @@ const About = () => {
 
           {/* Mobile Pagination */}
           {isMobile && (
-            <div className="custom-mobile-pagination mt-4 flex justify-center"></div>
+            <div className="custom-mobile-pagination mt-7 flex justify-center"></div>
           )}
 
         </div>

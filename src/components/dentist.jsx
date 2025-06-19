@@ -87,7 +87,7 @@ export default function DentistSection() {
                     transition={{ duration: 0.8,  ease: "easeOut" }}
                     viewport={{ once: true }}
                 >
-                BDS, MDS (Oral & Maxillofacial Surgery)
+                BDS, MDS (Oral & Maxillofacial Surgeon)
                 </motion.h2>
 
                 <div className="flex flex-col-reverse md:flex-row items-center justify-center w-full gap-10">
@@ -143,7 +143,7 @@ Jaiswar to provide care that’s gentle, transparent, and effective.
                         <img
                             src={Image}
                             alt="Dr. Ketan Revanwar"
-                            className="relative z-12 w-84 md:w-100 shadow-black/80 shadow-lg border-4 border-gradient hover:scale-105 transition-transform"
+                            className="relative z-12 w-80 h-110 md:h-[530px] md:w-90 shadow-black/80 shadow-lg border-4 border-gradient hover:scale-105 transition-transform"
                         />
                     </motion.div>
                 </div>

@@ -303,18 +303,40 @@ const Footer = () => {
                         ></iframe>
                     </div> */}
                 </div>
-                <div className="flex md:hidden flex-wrap justify-center gap-4 mt-6 text-gray-400">
-                  <a href="https://linktr.ee/ardentsmiles" target="_blank" aria-label="Linktree"><BiLinkAlt className="hover:text-white text-xl" /></a>
-                  <a href="https://www.facebook.com/ardentsmiles/" target="_blank" aria-label="Facebook"><FaFacebook className="hover:text-white text-xl" /></a>
-                  <a href="https://www.instagram.com/ardentsmiles/" target="_blank" aria-label="Instagram"><FaInstagram className="hover:text-white text-xl" /></a>
-                  <a href="https://www.youtube.com/@vjardentsmiles" target="_blank" aria-label="YouTube"><FaYoutube className="hover:text-white text-xl" /></a>
-                  <a href="https://www.threads.net/@ardentsmiles" target="_blank" aria-label="Threads"><BsThreads className="hover:text-white text-xl" /></a>
-                  <a href="https://x.com/ArdentSmiles" target="_blank" aria-label="X"><FaXTwitter className="hover:text-white text-xl" /></a>
-                  <a href="https://www.pinterest.com/ardentsmiles/" target="_blank" aria-label="Pinterest"><FaPinterest className="hover:text-white text-xl" /></a>
-                  <a href="#" target="_blank" aria-label="Justdial"><FaSearchLocation className="hover:text-white text-xl" /></a>
-                  <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn"><FaLinkedin className="hover:text-white text-xl" /></a>
-                </div>
-            
+                <div className="md:hidden flex flex-wrap justify-center mt-6 gap-y-4 text-gray-400">
+  {/* Row 1 - 5 icons */}
+  <a href="https://linktr.ee/ardentsmiles" target="_blank" aria-label="Linktree" className="w-[18%] text-center ml-[9%]">
+    <BiLinkAlt className="hover:text-white text-xl" />
+  </a>
+  <a href="https://www.facebook.com/ardentsmiles/" target="_blank" aria-label="Facebook" className="w-[18%] text-center">
+    <FaFacebook className="hover:text-white text-xl" />
+  </a>
+  <a href="https://www.instagram.com/ardentsmiles/" target="_blank" aria-label="Instagram" className="w-[18%] text-center">
+    <FaInstagram className="hover:text-white text-xl" />
+  </a>
+  <a href="https://www.youtube.com/@vjardentsmiles" target="_blank" aria-label="YouTube" className="w-[18%] text-center">
+    <FaYoutube className="hover:text-white text-xl" />
+  </a>
+  <a href="https://www.threads.net/@ardentsmiles" target="_blank" aria-label="Threads" className="w-[18%] text-center">
+    <BsThreads className="hover:text-white text-xl" />
+  </a>
+
+  {/* Row 2 - 4 icons, staggered using ml-[9%] to offset by half-icon width */}
+  <a href="https://x.com/ArdentSmiles" target="_blank" aria-label="X" className="w-[18%] text-center ml-[9%]">
+    <FaXTwitter className="hover:text-white text-xl" />
+  </a>
+  <a href="https://www.pinterest.com/ardentsmiles/" target="_blank" aria-label="Pinterest" className="w-[18%] text-center">
+    <FaPinterest className="hover:text-white text-xl" />
+  </a>
+  <a href="#" target="_blank" aria-label="Justdial" className="w-[18%] text-center">
+    <FaSearchLocation className="hover:text-white text-xl" />
+  </a>
+  <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn" className="w-[18%] text-center">
+    <FaLinkedin className="hover:text-white text-xl" />
+  </a>
+</div>
+
+
                 {/* Social Icons */}
                 
                 {/* Footer Bottom */}
