@@ -109,61 +109,65 @@ const About = () => {
         transition={{ duration: 1, ease: "easeOut" }}
         className="lg:w-1/2 order-2 lg:order-none flex flex-col items-center mt-10 lg:mt-0 relative"
       >
-        <div className="relative w-80 h-52 shadow-black/80 shadow-lg border-4 border-gradient md:h-[580px] md:w-[400px]">
-          <Swiper
-            modules={[Navigation, Pagination, Autoplay]}
-            navigation={
-              !isMobile
-                ? {
-                    nextEl: ".swiper-button-next-custom",
-                    prevEl: ".swiper-button-prev-custom",
-                  }
-                : false
-            }
-            pagination={
-              isMobile
-                ? {
-                    clickable: true,
-                    el: ".custom-mobile-pagination",
-                  }
-                : false
-            }
-            autoplay={isMobile ? { delay: 2500, disableOnInteraction: false } : false}
-            spaceBetween={10}
-            slidesPerView={1}
-            className="w-full h-full rounded-md"
-          >
-            {[img1, img2, img3, img4, img5, img6, img7, img8].map((img, index) => (
-              <SwiperSlide key={index}>
-                <img
-                  src={img}
-                  alt={`Slide ${index + 1}`}
-                  className="w-full h-full object-cover shadow-lg"
-                />
-              </SwiperSlide>
-            ))}
-          </Swiper>
+        <div className="relative w-80 h-64 md:h-[580px] md:w-[400px] shadow-black/80 shadow-lg border-4 border-gradient ">
+            <Swiper
+              modules={[Navigation, Pagination, Autoplay]}
+              navigation={
+                !isMobile
+                  ? {
+                      nextEl: ".swiper-button-next-custom",
+                      prevEl: ".swiper-button-prev-custom",
+                    }
+                  : false
+              }
+              pagination={
+                isMobile
+                  ? {
+                      clickable: true,
+                      el: ".custom-mobile-pagination",
+                    }
+                  : false
+              }
+              autoplay={{
+                delay: 2500,
+                disableOnInteraction: false,
+              }}              
+              spaceBetween={10}
+              slidesPerView={1}
+              className="w-full h-full rounded-md"
+            >
+              {[img1, img2, img3, img4, img5, img6, img7, img8].map((img, index) => (
+                <SwiperSlide key={index}>
+                  <img
+                    src={img}
+                    alt={`Slide ${index + 1}`}
+                    className="w-full h-full object-cover shadow-lg"
+                  />
+                </SwiperSlide>
+              ))}
+            </Swiper>
 
-          {/* Desktop Buttons */}
-          {!isMobile && (
-            <>
-              <div className="absolute top-1/2 left-[-40px] transform -translate-y-1/2 z-10 md:left-[-62px]">
-                <button className="swiper-button-prev-custom p-2 bg-slate-700 rounded-full hover:bg-yellow-500 transition">
-                  <ChevronLeft size={24} className="text-white" />
-                </button>
-              </div>
-              <div className="absolute top-1/2 right-[-40px] transform -translate-y-1/2 z-10 md:right-[-62px]">
-                <button className="swiper-button-next-custom p-2 bg-slate-700 rounded-full hover:bg-yellow-500 transition">
-                  <ChevronRight size={24} className="text-white" />
-                </button>
-              </div>
-            </>
+            {/* Desktop Buttons */}
+            {!isMobile && (
+              <>
+                <div className="absolute top-1/2 left-[-40px] transform -translate-y-1/2 z-10 md:left-[-62px]">
+                  <button className="swiper-button-prev-custom p-2 bg-slate-700 rounded-full hover:bg-yellow-500 transition">
+                    <ChevronLeft size={24} className="text-white" />
+                  </button>
+                </div>
+                <div className="absolute top-1/2 right-[-40px] transform -translate-y-1/2 z-10 md:right-[-62px]">
+                  <button className="swiper-button-next-custom p-2 bg-slate-700 rounded-full hover:bg-yellow-500 transition">
+                    <ChevronRight size={24} className="text-white" />
+                  </button>
+                </div>
+          </>
           )}
 
           {/* Mobile Pagination */}
           {isMobile && (
-            <div className="custom-mobile-pagination absolute left-1/2 top-full mt-2 transform -translate-x-1/2 z-10 flex gap-2"></div>
+            <div className="custom-mobile-pagination mt-4 flex justify-center"></div>
           )}
+
         </div>
       </motion.div>
 

@@ -43,12 +43,14 @@ const StyledWrapper = styled.div`
     left: 40%;
     transform: translateX(50%);
     color: #fff;
-    padding: 6px 10px;
+    padding: 4px 8px;
     border-radius: 5px;
     opacity: 0;
     visibility: hidden;
-    font-size: 10px;
+    font-size: 12px;
     transition: all 0.3s ease;
+    z-index: 10; 
+    white-space: nowrap; 
   }
   .example-2 .icon-content:hover .tooltip {
     opacity: 1;
@@ -167,10 +169,10 @@ const Footer = () => {
 
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-1 text-center md:text-left md:ml-25">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-1 text-center md:text-left md:ml-20">
                     {/* Logo Section */}
                     <StyledWrapper className="hidden md:block">
-                    <h3 className="text-xl font-semibold mt-4 md:mt-0 text-left mb-2 ml-5">Social Links</h3>
+                    <h3 className="text-xl font-semibold mt-4 md:mt-0 text-left mb-2 ml-4">Social Links</h3>
                     <ul className="example-2">
                       <li className="icon-content">
                         <a data-social="linktree" aria-label="Linktree" href="https://linktr.ee/ardentsmiles" target="_blank">
@@ -263,10 +265,28 @@ const Footer = () => {
                     </div>
                     {/* Open Hours */}
                     <div>
-                        <h3 className="text-xl font-semibold mt-4 md:mt-0">Open Hours :</h3>
-                        <p className="text-gray-400 mt-2 md:max-w-[100%] text-center md:text-left">Mon to Sat - 10 AM - 08 PM</p>
-                        <p className="text-gray-400 mt-2 md:max-w-[100%] text-center md:text-left"><span>Sunday - 10 AM - 02 PM</span></p>
+                      <h3 className="text-xl font-semibold mt-4 md:mt-0">Open Hours :</h3>
+                      <p className="text-gray-400 mt-2 md:max-w-[100%] text-center md:text-left">Mon to Sat - 10 AM - 08 PM</p>
+                      <p className="text-gray-400 mt-2 md:max-w-[100%] text-center md:text-left"><span>Sunday - 10 AM - 02 PM</span></p>
+
+                      {/* Contact */}
+                      <div className="mt-4">
+                        <h3 className="text-xl font-semibold">Contact :</h3>
+                        <p className="text-gray-400 mt-2 text-center md:text-left">
+                          Phone:{" "}
+                          <a href="tel:+918097592505" className="text-gray-400 hover:underline">
+                            +91 80975 92505
+                          </a>
+                        </p>
+                        <p className="text-gray-400 mt-1 text-center md:text-left">
+                          Email:{" "}
+                          <a href="mailto:ardentsmile2025@gmail.com" className="text-gray-400 hover:underline">
+                            ardentsmile2025@gmail.com
+                          </a>
+                        </p>
+                      </div>
                     </div>
+
                     <div>
                         <h3 className="text-xl font-semibold mt-4 md:mt-0">Address :</h3>
                         <p className="text-gray-400 mt-2 md:max-w-[60%] text-center md:text-left">Shop No. 02, Gr. Floor, Shivalik Apartment, Plot No. 220-221,
