@@ -7,10 +7,11 @@ const ContactSection = () => {
 
   const [formData, setFormData] = useState({
     name: '',
-    mobile: '',
+    phone: '',
     email: '',
-    interest: '',
+    service: '',
     message: '',
+    appointmentDate: '', 
   });
 
   const handleChange = (e) => {
@@ -20,7 +21,7 @@ const ContactSection = () => {
 
   const handleSubmit = async () => {
     const { name, mobile, email, interest, message } = formData;
-    if (!name || !mobile || !email || !interest || !message) {
+    if (!name || !phone || !email || !service || !message) {
       alert('Please fill all fields');
       return;
     }
@@ -147,7 +148,7 @@ const ContactSection = () => {
               />
 
               <input
-                name="mobile"
+                name="phone"
                 placeholder="Mobile No."
                 type="text"
                 value={formData.mobile}
@@ -164,11 +165,13 @@ const ContactSection = () => {
                 className="w-full bg-black/30 text-white font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
               />
 
+
               <select
-                name="interest"
-                value={formData.interest}
+                name="service"
+                value={formData.service}
                 onChange={handleChange}
-                className="w-full bg-black/30 text-[#87a4b6] font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
+                className={`custom-select w-full bg-black/30 font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all
+                  ${formData.service ? 'text-white' : 'text-[#87a4b6]'}`}
               >
                 <option className="bg-[#0F2F48] text-[#87a4b6]" value="" disabled>
                   Select an interest
@@ -190,10 +193,25 @@ const ContactSection = () => {
                 </option>
               </select>
 
+              <input
+                name="appointmentDate"
+                type="date"
+                value={formData.appointmentDate}
+                onChange={handleChange}
+                className={`w-full bg-black/30 font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all
+                  ${formData.appointmentDate ? 'text-white' : 'text-[#87a4b6]'}`}
+                style={{
+                  colorScheme: 'dark', // for calendar icon consistency
+                  WebkitCalendarPickerIndicator: {
+                    filter: 'invert(60%) sepia(40%) saturate(300%) hue-rotate(180deg)',
+                  },
+                }}
+              />
+
               <textarea
                 name="message"
                 placeholder="Say Hello"
-                rows={6}
+                rows={5}
                 value={formData.message}
                 onChange={handleChange}
                 className="w-full bg-black/30 text-white font-bold p-3 mb-4 resize-none outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
