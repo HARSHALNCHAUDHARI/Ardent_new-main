@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom'; // Use useRouter for Next.js
 
 const ContactSection = () => {
-  const navigate = useNavigate(); // Or useRouter().push('/thankyou') for Next.js
+  const navigate = useNavigate(); 
 
   const [formData, setFormData] = useState({
     name: '',
@@ -20,7 +20,7 @@ const ContactSection = () => {
   };
 
   const handleSubmit = async () => {
-    const { name, mobile, email, interest, message } = formData;
+    const { name, phone, email, service, message } = formData;
     if (!name || !phone || !email || !service || !message) {
       alert('Please fill all fields');
       return;
@@ -151,7 +151,7 @@ const ContactSection = () => {
                 name="phone"
                 placeholder="Mobile No."
                 type="text"
-                value={formData.mobile}
+                value={formData.phone}
                 onChange={handleChange}
                 className="w-full bg-black/30 text-white font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
               />
