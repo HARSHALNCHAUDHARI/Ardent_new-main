@@ -5,6 +5,7 @@ import bgImage from "/public/img/clinic/clinic3.jpeg";
 export default function ThankYou() {
   return (
     <div
+      id="thankyou"
       className="min-h-screen bg-cover bg-center flex items-center justify-center"
       style={{ backgroundImage: `url(${bgImage})` }} // ✅ fixed path
     >
