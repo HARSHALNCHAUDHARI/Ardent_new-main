@@ -19,7 +19,7 @@ export default async function handler(req, res) {
   try {
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
-      to: "harshalchaudhari7090@gmail.com", // Change to dentist's email
+      to: "ardentsmile2025@gmail.com", // Change to dentist's email
       subject: "New Appointment Request",
       text: `Details of the person contacted you are as follows:
       
