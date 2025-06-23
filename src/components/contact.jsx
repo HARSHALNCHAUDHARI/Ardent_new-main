@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom'; // Use useRouter for Next.js
+import { useNavigate } from 'react-router-dom';
 
 const ContactSection = () => {
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
+  const isMobile = window.innerWidth < 768;
 
   const [formData, setFormData] = useState({
     name: '',
@@ -11,7 +12,7 @@ const ContactSection = () => {
     email: '',
     service: '',
     message: '',
-    appointmentDate: '', 
+    appointmentDate: '',
   });
 
   const handleChange = (e) => {
@@ -21,9 +22,10 @@ const ContactSection = () => {
 
   const handleSubmit = async () => {
     const { name, phone, email, service, message } = formData;
-    if (!name || !phone || !email || !service || !message) {
-      alert('Please fill all fields');
+    if (!name.trim() || !phone.trim()) {
+      alert('Please fill mandatory information.');
       return;
+    
     }
 
     try {
@@ -43,6 +45,7 @@ const ContactSection = () => {
       alert('Something went wrong.');
     }
   };
+  const today = new Date().toISOString().split('T')[0];
 
   return (
     <section id="contact" className="bg-gray-200 py-16 md:px-10 px-2">
@@ -68,7 +71,7 @@ const ContactSection = () => {
         <div className="flex flex-col md:flex-row gap-10">
           <div className="flex-1 text-white flex flex-col gap-6 text-center">
             <motion.div
-              initial={{ x: -100, opacity: 0 }}
+              initial={isMobile ? { opacity: 0 } : { x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
               viewport={{ once: true }}
@@ -83,7 +86,7 @@ const ContactSection = () => {
             </motion.div>
 
             <motion.div
-              initial={{ x: -100, opacity: 0 }}
+              initial={isMobile ? { opacity: 0 } : { x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
               viewport={{ once: true }}
@@ -105,7 +108,7 @@ const ContactSection = () => {
             </motion.div>
 
             <motion.div
-              initial={{ x: -100, opacity: 0 }}
+              initial={isMobile ? { opacity: 0 } : { x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.6, ease: 'easeOut' }}
               viewport={{ once: true }}
@@ -125,7 +128,7 @@ const ContactSection = () => {
 
           {/* Contact Form */}
           <motion.div
-            initial={{ x: 100, opacity: 0 }}
+            initial={isMobile ? { opacity: 0 } : { x: 100, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
             viewport={{ once: true }}
@@ -165,7 +168,6 @@ const ContactSection = () => {
                 className="w-full bg-black/30 text-white font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
               />
 
-
               <select
                 name="service"
                 value={formData.service}
@@ -176,37 +178,38 @@ const ContactSection = () => {
                 <option className="bg-[#0F2F48] text-[#87a4b6]" value="" disabled>
                   Select an interest
                 </option>
-                <option className="bg-[#0F2F48] text-white" value="general">
-                  General Inquiry
+                <option className="bg-[#0F2F48] text-white" value="Teeth Cleaning and Whitening ">
+                Teeth Cleaning and Whitening 
                 </option>
-                <option className="bg-[#0F2F48] text-white" value="appointment">
-                  Book an Appointment
+                <option className="bg-[#0F2F48] text-white" value="Root Canal Treatment ">
+                Root Canal Treatment 
                 </option>
-                <option className="bg-[#0F2F48] text-white" value="dental-care">
-                  Dental Care
+                <option className="bg-[#0F2F48] text-white" value="Tooth Fillings">
+                Tooth Fillings 
                 </option>
-                <option className="bg-[#0F2F48] text-white" value="cosmetic">
-                  Cosmetic Dentistry
+                <option className="bg-[#0F2F48] text-white" value="Smile Designing">
+                Smile Designing 
                 </option>
-                <option className="bg-[#0F2F48] text-white" value="emergency">
-                  Emergency Service
+                <option className="bg-[#0F2F48] text-white" value="Veneers">
+                Veneers
                 </option>
+
+                <option className="bg-[#0F2F48] text-white" value="Implants">Implants</option>
+                <option className="bg-[#0F2F48] text-white" value="Extraction">Extraction</option>
+                <option className="bg-[#0F2F48] text-white" value="Other">Other</option>
               </select>
 
               <input
                 name="appointmentDate"
                 type="date"
+                min={today}
                 value={formData.appointmentDate}
                 onChange={handleChange}
                 className={`w-full bg-black/30 font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all
                   ${formData.appointmentDate ? 'text-white' : 'text-[#87a4b6]'}`}
-                style={{
-                  colorScheme: 'dark', // for calendar icon consistency
-                  WebkitCalendarPickerIndicator: {
-                    filter: 'invert(60%) sepia(40%) saturate(300%) hue-rotate(180deg)',
-                  },
-                }}
+                style={{ colorScheme: 'dark' }}
               />
+
 
               <textarea
                 name="message"

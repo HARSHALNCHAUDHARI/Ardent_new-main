@@ -81,7 +81,7 @@ export default function DentistSection() {
                     <span className="bg-gradient-to-r from-[#DAA520] via-[#FFD700] to-[#B8860B] bg-clip-text text-transparent">Meet Dr. Vivek Jaiswar</span> 
                 </motion.h2>
                 <motion.h2
-                    className="md:text-lg text-sm font-bold text-[#154367] hidden md:block"
+                    className="md:text-lg text-sm font-bold text-[#154367] -mt-10 mb-10 md:mt-0 md:mb-0 md:block"
                     initial={{ opacity: 0, y: -50 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8,  ease: "easeOut" }}
