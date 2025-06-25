@@ -190,7 +190,7 @@ const ContactSection = () => {
                     className="w-full bg-transparent text-transparent appearance-none font-bold p-3 border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all z-20 relative"
                   >
                     {/* India First */}
-                    <option value="+91">
+                    <option value="+91" >
                       🇮🇳 (+91) India
                     </option>
 
@@ -260,29 +260,37 @@ const ContactSection = () => {
               </select>
 
               <div className="relative w-full mb-4 h-12 flex items-center">
-                {/* Simulated Placeholder — Only on Mobile */}
-                {!formData.appointmentDate && (
-                  <span className="absolute left-3 text-[#87a4b6] font-bold z-10 pointer-events-none block md:hidden">
-                    dd/mm/yyyy
-                  </span>
-                )}
+  {/* Simulated Placeholder for Mobile */}
+  {!formData.appointmentDate && (
+    <span className="absolute left-3 text-[#87a4b6] font-bold z-10 pointer-events-none block md:hidden">
+      dd/mm/yyyy
+    </span>
+  )}
 
-                <input
-                  name="appointmentDate"
-                  type="date"
-                  min={today}
-                  value={formData.appointmentDate}
-                  onChange={handleChange}
-                  onKeyDown={(e) => e.preventDefault()} // disable typing
-                  className="w-full h-full px-3 bg-black/30 font-bold text-white outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
-                  style={{
-                    colorScheme: 'dark',
-                    WebkitAppearance: 'none',
-                    appearance: 'none',
-                    zIndex: 20,
-                  }}
-                />
-              </div>
+  {/* Simulated Placeholder for Desktop */}
+  {!formData.appointmentDate && (
+    <span className="absolute left-3 text-[#87a4b6] font-bold z-10 pointer-events-none hidden md:block">
+      dd/mm/yyyy
+    </span>
+  )}
+
+  <input
+    name="appointmentDate"
+    type="date"
+    min={today}
+    value={formData.appointmentDate}
+    onChange={handleChange}
+    className={`w-full h-full px-3 bg-black/30 font-bold outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all
+      ${formData.appointmentDate ? 'text-white' : 'text-transparent'}`}
+    style={{
+      colorScheme: 'dark',
+      WebkitAppearance: 'none',
+      appearance: 'none',
+      zIndex: 20,
+    }}
+  />
+</div>
+
 
 
 
