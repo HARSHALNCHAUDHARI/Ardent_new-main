@@ -259,16 +259,18 @@ const ContactSection = () => {
                 <option className="bg-[#0F2F48] text-white" value="Other">Other</option>
               </select>
 
-              <div className="w-full">
+              <div className="w-full relative">
+                <label className="text-[#87a4b6] font-semibold text-sm mb-1 block">
+                  Appointment Date
+                </label>
                 {today && (
                   <input
                     name="appointmentDate"
                     type="date"
-                    placeholder="Select appointment date"
                     min={today}
                     value={formData.appointmentDate}
                     onChange={handleChange}
-                    onKeyDown={(e) => e.preventDefault()} // optional: disables manual typing
+                    onKeyDown={(e) => e.preventDefault()}
                     className={`block w-full h-12 px-3 bg-black/30 font-bold mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all
                       ${formData.appointmentDate ? 'text-white' : 'text-[#87a4b6]'}`}
                     style={{
@@ -278,8 +280,8 @@ const ContactSection = () => {
                     }}
                   />
                 )}
-
               </div>
+
 
 
               <textarea
