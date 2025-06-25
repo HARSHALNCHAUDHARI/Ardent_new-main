@@ -19,17 +19,21 @@ export default async function handler(req, res) {
   try {
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
-      to: "ardentsmile2025@gmail.com", // Change to dentist's email
+      to: "seexpert111@gmail.com",
       subject: "New Appointment Request",
-      text: `Details of the person contacted you are as follows:
-      
-      Name: ${name}
-      Email: ${email}
-      Mobile: ${phone}
-      Purpose: ${service}
-      Appointment Date: ${appointmentDate}
-      Message: ${message}`,
-    });
+      text: `
+    📬 New Appointment Booking Request
+    
+    👤 Name: ${name}
+    📧 Email: ${email}
+    📞 Mobile: ${phone}
+    🦷 Service: ${service}
+    📅 Appointment Date: ${appointmentDate}
+    
+    📝 Message:
+    ${message || 'No additional message.'}
+    `,
+    });    
 
     return res.status(200).json({ message: "Email sent successfully" });
   } catch (error) {

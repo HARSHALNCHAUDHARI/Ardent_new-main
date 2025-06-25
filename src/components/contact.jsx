@@ -22,20 +22,29 @@ const ContactSection = () => {
   };
 
   const handleSubmit = async () => {
-    const { name, phone, email, service, message } = formData;
+    const { name, phone, email, service, message, countryCode, appointmentDate } = formData;
+  
     if (!name.trim() || !phone.trim()) {
       alert('Please fill mandatory information.');
       return;
-    
     }
-
+  
+    const fullPhone = `${countryCode} ${phone.trim()}`; // ← ✅ Added space here
+  
     try {
       const res = await fetch('/api/sendEmail', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name,
+          phone: fullPhone,
+          email,
+          service,
+          message,
+          appointmentDate,
+        }),
       });
-
+  
       if (res.ok) {
         navigate('/thankyou');
       } else {
@@ -46,6 +55,7 @@ const ContactSection = () => {
       alert('Something went wrong.');
     }
   };
+  
   const today = new Date().toISOString().split('T')[0];
 
   return (
@@ -151,29 +161,41 @@ const ContactSection = () => {
                 className="w-full bg-black/30 text-white font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffCC00] transition-all"
               />
 
-<div className="flex gap-2 mb-4">
-                <select
-                  name="countryCode"
-                  value={formData.countryCode}
-                  onChange={handleChange}
-                  className="w-[160px] bg-black/30 text-white font-bold p-3 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
-                >
-                  {countryCodes.map((country, index) => (
-                    <option key={index} value={country.code}>
-                      {country.flag} {country.name} ({country.code})
-                    </option>
-                  ))}
-                </select>
+<div className="flex flex-wrap gap-2 mb-4">
+  {/* Country Code Dropdown with custom display */}
+  <div className="relative w-[28%] sm:w-[120px] md:w-[100px]">
+  {/* Custom Display for Selected Code */}
+  <div className="absolute inset-0 z-10 flex items-center px-3 bg-black/30 text-white font-bold border-l-2 border-transparent pointer-events-none">
+    {formData.countryCode}
+  </div>
 
-                <input
-                  name="phone"
-                  placeholder="Mobile No."
-                  type="tel"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  className="flex-1 bg-black/30 text-white font-bold p-3 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
-                />
-              </div>
+  {/* Actual Select */}
+  <select
+    name="countryCode"
+    value={formData.countryCode}
+    onChange={handleChange}
+    className="w-full bg-transparent text-transparent appearance-none font-bold p-3 border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all z-20 relative"
+  >
+    {countryCodes.map((country, index) => (
+      <option key={index} value={country.code}>
+        {country.flag} ({country.code}) {country.name}
+      </option>
+    ))}
+  </select>
+</div>
+
+
+  {/* Phone Input */}
+  <input
+    name="phone"
+    placeholder="Mobile No."
+    type="tel"
+    value={formData.phone}
+    onChange={handleChange}
+    className="flex-1 min-w-[50%] bg-black/30 text-white font-bold p-3 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
+  />
+</div>
+
 
               <input
                 name="email"

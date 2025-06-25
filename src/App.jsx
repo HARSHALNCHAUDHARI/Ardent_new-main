@@ -18,6 +18,7 @@ import ContactSection from "./components/contact";
 
 
 
+
 function App() {
   const [showScroll, setShowScroll] = useState(false); // State for scroll button
 
@@ -57,6 +58,7 @@ function App() {
               {/* <PatientGallery /> */}
               <Testimonials/>
               <Accordion />
+
               <ContactSection/>
               <Footer />
               {/* <FooterOne /> */}
