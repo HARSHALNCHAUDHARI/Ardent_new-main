@@ -216,13 +216,14 @@ const ContactSection = () => {
                 className="w-full bg-black/30 text-white font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
               />
 
-              <select
-                name="service"
-                value={formData.service}
-                onChange={handleChange}
-                className={`custom-select w-full bg-black/30 font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all
-                  ${formData.service ? 'text-white' : 'text-[#87a4b6]'}`}
-              >
+                <select
+                  name="service"
+                  value={formData.service}
+                  onChange={handleChange}
+                  className={`custom-select w-full h-12 px-3 bg-black/30 font-bold mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all
+                    ${formData.service ? 'text-white' : 'text-[#87a4b6]'}`}
+                >
+
                 <option className="bg-[#0F2F48] text-[#87a4b6]" value="" disabled>
                   Select an interest
                 </option>
@@ -253,12 +254,10 @@ const ContactSection = () => {
                 min={today}
                 value={formData.appointmentDate}
                 onChange={handleChange}
-                className={`w-full h-12 bg-black/30 font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all
+                className={`w-full h-12 px-3 bg-black/30 font-bold mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all
                   ${formData.appointmentDate ? 'text-white' : 'text-[#87a4b6]'}`}
                 style={{ colorScheme: 'dark' }}
               />
-
-
 
               <textarea
                 name="message"
