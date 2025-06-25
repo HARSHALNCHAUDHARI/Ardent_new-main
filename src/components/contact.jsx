@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import countryCodes from '../../countryCodes.json';
@@ -57,7 +57,18 @@ const ContactSection = () => {
     }
   };
   
-  const today = new Date().toISOString().split('T')[0];
+  const [today, setToday] = useState('');
+
+  useEffect(() => {
+    const now = new Date();
+    const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+      .toISOString()
+      .split('T')[0];
+    setToday(localDate);
+  }, []);
+
+
+
 
   return (
     <section id="contact" className="bg-gray-200 py-16 md:px-10 px-2">
@@ -251,6 +262,7 @@ const ContactSection = () => {
                 <input
                   name="appointmentDate"
                   type="date"
+                  placeholder="Select appointment date"
                   min={today}
                   value={formData.appointmentDate}
                   onChange={handleChange}
