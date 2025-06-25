@@ -15,10 +15,7 @@ export default function ThankYou() {
         <div className="absolute inset-0 bg-black/15 z-0" />
         
         {/* Content */}
-        <div className="bg-white/90 p-6 sm:p-20 rounded-2xl shadow-2xl text-center w-full max-w-2xl z-10">
-          <h1 className="text-2xl sm:text-4xl font-bold text-yellow-500 mb-4">
-            Thank you! We've received your request.
-          </h1>
+        <div className="bg-white/90 p-6 sm:p-20  rounded-2xl shadow-2xl text-center w-full max-w-2xl z-10">
           <p className="text-base sm:text-2xl text-gray-700 mb-6">
             Thank you for choosing Ardent Smiles. We’ll contact you shortly to confirm the
             details and look forward to crafting your smile with passion.
@@ -41,7 +38,7 @@ export default function ThankYou() {
         <div className="absolute inset-0 bg-black/15 z-0" />
         
         {/* Content */}
-        <div className="bg-white/90 p-6 rounded-2xl shadow-2xl text-center w-full max-w-lg z-10">
+        <div className="bg-white/90 p-6 pt-7 rounded-2xl shadow-2xl text-center w-full max-w-l z-10">
           <p className="text-base text-gray-700 mb-6 leading-relaxed">
             Thank you for choosing Ardent Smiles.
             <br />
