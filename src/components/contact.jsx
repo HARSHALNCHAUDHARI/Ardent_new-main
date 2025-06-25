@@ -259,31 +259,31 @@ const ContactSection = () => {
                 <option className="bg-[#0F2F48] text-white" value="Other">Other</option>
               </select>
 
-                <div className="relative w-full mb-4">
-                  {/* Simulated Placeholder — Only on Mobile */}
-                  {!formData.appointmentDate && (
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#87a4b6] font-bold z-10 pointer-events-none block md:hidden">
-                      dd/mm/yyyy
-                    </span>
-                  )}
+              <div className="relative w-full mb-4 h-12 flex items-center">
+                {/* Simulated Placeholder — Only on Mobile */}
+                {!formData.appointmentDate && (
+                  <span className="absolute left-3 text-[#87a4b6] font-bold z-10 pointer-events-none block md:hidden">
+                    dd/mm/yyyy
+                  </span>
+                )}
 
-                  <input
-                    name="appointmentDate"
-                    type="date"
-                    min={today}
-                    value={formData.appointmentDate}
-                    onChange={handleChange}
-                    onKeyDown={(e) => e.preventDefault()} // disable typing
-                    className={`block w-full h-12 px-3 bg-black/30 font-bold text-white outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all`}
-                    style={{
-                      colorScheme: 'dark',
-                      WebkitAppearance: 'none',
-                      appearance: 'none',
-                      position: 'relative',
-                      zIndex: 20,
-                    }}
-                  />
-                </div>
+                <input
+                  name="appointmentDate"
+                  type="date"
+                  min={today}
+                  value={formData.appointmentDate}
+                  onChange={handleChange}
+                  onKeyDown={(e) => e.preventDefault()} // disable typing
+                  className="w-full h-full px-3 bg-black/30 font-bold text-white outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
+                  style={{
+                    colorScheme: 'dark',
+                    WebkitAppearance: 'none',
+                    appearance: 'none',
+                    zIndex: 20,
+                  }}
+                />
+              </div>
+
 
 
 
