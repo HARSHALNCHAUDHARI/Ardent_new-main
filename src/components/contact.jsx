@@ -57,6 +57,7 @@ const ContactSection = () => {
     }
   };
   
+
   const [today, setToday] = useState('');
 
   useEffect(() => {
@@ -66,7 +67,7 @@ const ContactSection = () => {
       .split('T')[0];
     setToday(localDate);
   }, []);
-
+  
 
 
 
@@ -259,21 +260,25 @@ const ContactSection = () => {
               </select>
 
               <div className="w-full">
-                <input
-                  name="appointmentDate"
-                  type="date"
-                  placeholder="Select appointment date"
-                  min={today}
-                  value={formData.appointmentDate}
-                  onChange={handleChange}
-                  className={`block w-full h-12 px-3 bg-black/30 font-bold mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all
-                    ${formData.appointmentDate ? 'text-white' : 'text-[#87a4b6]'}`}
-                  style={{
-                    colorScheme: 'dark',
-                    WebkitAppearance: 'none', // Prevent native styling on iOS
-                    appearance: 'none',       // Prevent default styling on Android
-                  }}
-                />
+                {today && (
+                  <input
+                    name="appointmentDate"
+                    type="date"
+                    placeholder="Select appointment date"
+                    min={today}
+                    value={formData.appointmentDate}
+                    onChange={handleChange}
+                    onKeyDown={(e) => e.preventDefault()} // optional: disables manual typing
+                    className={`block w-full h-12 px-3 bg-black/30 font-bold mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all
+                      ${formData.appointmentDate ? 'text-white' : 'text-[#87a4b6]'}`}
+                    style={{
+                      colorScheme: 'dark',
+                      WebkitAppearance: 'none',
+                      appearance: 'none',
+                    }}
+                  />
+                )}
+
               </div>
 
 
