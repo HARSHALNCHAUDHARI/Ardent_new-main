@@ -223,7 +223,6 @@ const ContactSection = () => {
                   className={`custom-select w-full h-12 px-3 bg-black/30 font-bold mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all
                     ${formData.service ? 'text-white' : 'text-[#87a4b6]'}`}
                 >
-
                 <option className="bg-[#0F2F48] text-[#87a4b6]" value="" disabled>
                   Select an interest
                 </option>
@@ -248,16 +247,23 @@ const ContactSection = () => {
                 <option className="bg-[#0F2F48] text-white" value="Other">Other</option>
               </select>
 
-              <input
-                name="appointmentDate"
-                type="date"
-                min={today}
-                value={formData.appointmentDate}
-                onChange={handleChange}
-                className={`w-full h-12 px-3 bg-black/30 font-bold mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all
-                  ${formData.appointmentDate ? 'text-white' : 'text-[#87a4b6]'}`}
-                style={{ colorScheme: 'dark' }}
-              />
+              <div className="w-full">
+                <input
+                  name="appointmentDate"
+                  type="date"
+                  min={today}
+                  value={formData.appointmentDate}
+                  onChange={handleChange}
+                  className={`block w-full h-12 px-3 bg-black/30 font-bold mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all
+                    ${formData.appointmentDate ? 'text-white' : 'text-[#87a4b6]'}`}
+                  style={{
+                    colorScheme: 'dark',
+                    WebkitAppearance: 'none', // Prevent native styling on iOS
+                    appearance: 'none',       // Prevent default styling on Android
+                  }}
+                />
+              </div>
+
 
               <textarea
                 name="message"
