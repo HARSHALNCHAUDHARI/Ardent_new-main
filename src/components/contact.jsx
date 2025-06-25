@@ -259,28 +259,32 @@ const ContactSection = () => {
                 <option className="bg-[#0F2F48] text-white" value="Other">Other</option>
               </select>
 
-              <div className="w-full relative">
-                <label className="text-[#87a4b6] font-semibold text-sm mb-1 block">
-                  Appointment Date
-                </label>
-                {today && (
+                <div className="relative w-full mb-4">
+                  {/* Simulated Placeholder — Only on Mobile */}
+                  {!formData.appointmentDate && (
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#87a4b6] font-bold z-10 pointer-events-none block md:hidden">
+                      dd/mm/yyyy
+                    </span>
+                  )}
+
                   <input
                     name="appointmentDate"
                     type="date"
                     min={today}
                     value={formData.appointmentDate}
                     onChange={handleChange}
-                    onKeyDown={(e) => e.preventDefault()}
-                    className={`block w-full h-12 px-3 bg-black/30 font-bold mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all
-                      ${formData.appointmentDate ? 'text-white' : 'text-[#87a4b6]'}`}
+                    onKeyDown={(e) => e.preventDefault()} // disable typing
+                    className={`block w-full h-12 px-3 bg-black/30 font-bold text-white outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all`}
                     style={{
                       colorScheme: 'dark',
                       WebkitAppearance: 'none',
                       appearance: 'none',
+                      position: 'relative',
+                      zIndex: 20,
                     }}
                   />
-                )}
-              </div>
+                </div>
+
 
 
 
