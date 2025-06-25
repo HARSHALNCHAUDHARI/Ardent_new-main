@@ -9,7 +9,7 @@ const navItems = [
   { label: 'Dentist', link: '#dentist' },
   { label: 'Gallery', link: '#gallery' },
   { label: 'Testimonials', link: '#testimonials' },
-  { label: 'Faqs', link: '#faqs' },
+  { label: 'FAQs', link: '#faqs' },
   { label: 'Contact', link: '#contact' },
 ];
 

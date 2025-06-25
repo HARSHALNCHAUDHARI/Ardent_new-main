@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import countryCodes from '../../countryCodes.json';
 
 const ContactSection = () => {
   const navigate = useNavigate();
@@ -150,14 +151,29 @@ const ContactSection = () => {
                 className="w-full bg-black/30 text-white font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffCC00] transition-all"
               />
 
-              <input
-                name="phone"
-                placeholder="Mobile No."
-                type="text"
-                value={formData.phone}
-                onChange={handleChange}
-                className="w-full bg-black/30 text-white font-bold p-3 mb-4 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
-              />
+<div className="flex gap-2 mb-4">
+                <select
+                  name="countryCode"
+                  value={formData.countryCode}
+                  onChange={handleChange}
+                  className="w-[160px] bg-black/30 text-white font-bold p-3 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
+                >
+                  {countryCodes.map((country, index) => (
+                    <option key={index} value={country.code}>
+                      {country.flag} {country.name} ({country.code})
+                    </option>
+                  ))}
+                </select>
+
+                <input
+                  name="phone"
+                  placeholder="Mobile No."
+                  type="tel"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  className="flex-1 bg-black/30 text-white font-bold p-3 outline-none border-l-2 border-transparent focus:border-l-4 focus:border-[#ffcc00] transition-all"
+                />
+              </div>
 
               <input
                 name="email"
