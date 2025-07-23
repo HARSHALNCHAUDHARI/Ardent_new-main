@@ -1,11 +1,18 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet";
 import bgImage from "/public/img/clinic/about1.jpeg"; // Desktop
 import bgImage2 from "/public/img/clinic/clinic4.jpeg"; // Mobile
 
 export default function ThankYou() {
   return (
     <>
+      <Helmet>
+        <title>Best Dental Clinic in Nerul, Navi Mumbai Sec 6 | Ardent Smiles</title>
+        <meta name="description" content="Thank you for choosing Ardent Smiles." />
+        <link rel="canonical" href="https://www.ardentsmiles.in/thankyou" />
+      </Helmet>
+
       {/* Desktop View */}
       <div
         className="hidden md:flex min-h-screen bg-fixed bg-center bg-cover items-center justify-center px-4 sm:px-0 relative"
@@ -15,7 +22,7 @@ export default function ThankYou() {
         <div className="absolute inset-0 bg-black/15 z-0" />
         
         {/* Content */}
-        <div className="bg-white/90 p-6 sm:p-20  rounded-2xl shadow-2xl text-center w-full max-w-2xl z-10">
+        <div className="bg-white/90 p-6 sm:p-20 rounded-2xl shadow-2xl text-center w-full max-w-2xl z-10">
           <p className="text-base sm:text-2xl text-gray-700 mb-6">
             Thank you for choosing Ardent Smiles. We’ll contact you shortly to confirm the
             details and look forward to crafting your smile with passion.

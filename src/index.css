@@ -97,6 +97,20 @@
           scroll-behavior: smooth;
         }
         
+        .border-gradient7 {
+          border-width: 2px 0 0 0;  /* top border only */
+          border-style: solid;
+          border-image: linear-gradient(
+            to right,
+            #f7e28c,
+            #f0c242,
+            #e1ad01,
+            #f0c242,
+            #f7e28c
+          ) 1;
+        }
+        
+        
         @layer utilities {
           .border-gradient {
             border-width: 5px;

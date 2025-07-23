@@ -15,7 +15,8 @@ import { Routes, Route } from "react-router-dom";
 import ThankYou from "./components/thankYou";
 import PatientGallery from "./components/gallery";
 import ContactSection from "./components/contact";
-
+import DentalImplants from "./pages/services/dental_implant";
+import ScrollToHash from './components/scrolltohash';
 
 
 
@@ -44,6 +45,7 @@ function App() {
   return (
     <div className="App">
       {/* Main Content */}
+      <ScrollToHash />
       <Routes>
         <Route
           path="/"
@@ -65,7 +67,19 @@ function App() {
             </>
           }
         />
+        
         <Route path="/thankyou" element={<ThankYou />} />
+        <Route
+    path="/services/dental_implant"
+    element={
+      <>
+        <Navbar />
+        <DentalImplants />
+        <Footer/>
+        {/* <FooterOne /> */}
+      </>
+    }
+  />
       </Routes>
 
       {/* Scroll to Top Button */}
