@@ -91,7 +91,7 @@ const AccordionItem = ({ header, text }) => {
               <path d="M7.3 8.4L7.3 8.4C7.6 8.7 8 8.9 8.4 8.9C8.8 8.9 9.2 8.7 9.5 8.4L15.8 2.7C16.1 2.4 16.2 1.8 15.8 1.4C15.5 1.1 14.9 1 14.5 1.4L8.4 7L2.3 1.4C1.9 1.1 1.4 1.1 1 1.4C0.7 1.8 0.7 2.3 1.1 2.7L7.3 8.4Z" />
             </svg>
           </div>
-          <h4 className="text-base md:text-lg font-semibold text-black ">
+          <h4 className="text-base md:text-[16px] font-semibold text-black ">
             {header}
           </h4>
         </div>
@@ -108,32 +108,32 @@ const AccordionItem = ({ header, text }) => {
 // Data Arrays
 const leftItems = [
   {
-    header: "Do you accept walk-in appointments?",
-    text: "Yes, but we recommend booking in advance to minimize wait times.",
+    header: "Do you offer sedation for anxious patients?",
+    text: "Yes, we understand that some patients feel anxious. We offer sedation options to ensure a comfortable, pain-free, and stress-free experience during procedures.",
   },
   {
-    header: " How often should I visit a dentist?",
-    text: "Ideally, every 6 months for routine checkups and cleaning.",
+    header: " What is your experience with dental implants?",
+    text: "Dr. Vivek has extensive experience in the surgical placement of dental implants. We use advanced techniques and high-quality materials to ensure a safe and successful procedure with long-lasting results.",
   },
   {
-    header: "Is root canal treatment painful?",
-    text: " No, root canal treatment is not painful. With modern techniques and local anesthesia, most patients feel little to no discomfort during the procedure.",
+    header: "What is the difference between an oral surgeon and a general dentist?",
+    text: " While a general dentist handles a wide range of common dental needs, an oral and maxillofacial surgeon has specialized training in complex procedures involving the jaw, face, and mouth, such as wisdom tooth extraction, dental implants, and corrective jaw surgery. Our expertise ensures we can handle both routine and complex cases with confidence.",
   },
   
 ];
 
 const rightItems = [
   {
-    header: "Do you offer cosmetic treatments?",
-    text: "Absolutely! From veneers to smile designing, we help you smile with confidence.",
+    header: "Do you provide emergency dental services?",
+    text: "Yes, we do. For dental emergencies like severe toothaches, avulsed (knocked-out) teeth, or trauma, please call us immediately at 80975 92505. We will do our best to accommodate you as soon as possible.",
   },
   {
-    header: "Do you treat children?",
-    text: "Yes, we provide gentle and friendly dental care for children of all ages to ensure a positive experience and healthy smile from an early age.",
+    header: "Where is your dental clinic located?",
+    text: "Our clinic is located in Nerul, Navi Mumbai, at Shop No. 02, Ground Floor, Shivalik Apartment, Plot No. 220-221, Sector 6. It's easily accessible from major landmarks in the area.",
   },
   {
-    header: "How do I book an appointment?",
-    text: "You can call us, WhatsApp, or use our contact form. We'll confirm your appointment promptly.",
+    header: "What are your working hours?",
+    text: "We are open Monday to Saturday from 10:00 AM to 8:00 PM, and on Sunday from 10:00 AM to 2:00 PM. We recommend calling in advance to confirm a specific time.",
   },
   
 ];

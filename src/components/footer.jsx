@@ -10,6 +10,7 @@ import {
   FaPinterest,
   FaSearchLocation,
   FaLinkedin,
+  FaHome,
 } from "react-icons/fa";
 
 import { FaXTwitter } from "react-icons/fa6"; // Correct way
@@ -224,19 +225,28 @@ const Footer = () => {
                         <div className="tooltip">Pinterest</div>
                       </li>
                       <li className="icon-content">
-                        <a data-social="justdial" aria-label="Justdial" href="#" target="_blank">
+                        <a data-social="justdial" aria-label="Justdial" href="https://www.justdial.com/Navi-Mumbai/Ardent-Smiles-Plot-No-220-221-Nerul/022PXX22-XX22-250619081353-N1V6_BZDET" target="_blank">
                           <div className="filled" />
                           <FaSearchLocation />
                         </a>
                         <div className="tooltip">Justdial</div>
                       </li>
                       <li className="icon-content">
-                        <a data-social="linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/" target="_blank">
+                        <a data-social="linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/ardent-smiles-nerul/" target="_blank">
                           <div className="filled" />
                           <FaLinkedin />
                         </a>
                         <div className="tooltip">LinkedIn</div>
                       </li>
+
+                      <li className="icon-content">
+                        <a data-social="clinicspot" aria-label="ClinicSpot" href="https://www.clinicspots.com/dentist/navi-mumbai" target="_blank">
+                          <div className="filled" />
+                          <FaHome />
+                        </a>
+                        <div className="tooltip">ClinicSpot</div>
+                      </li>
+                      
                     </ul>
     </StyledWrapper>
                     {/* Quick Links */}

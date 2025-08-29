@@ -102,7 +102,7 @@ const ContactSection = () => {
               className="bg-black/5 p-5 border-l-4 border-gradient shadow-lg shadow-black/40"
             >
               <h3 className="text-[#154367] text-xl font-semibold mb-2">📍 Our Clinic</h3>
-              <p className="text-black">Ardent Dental Care</p>
+
               <p className="text-black">
                 Shop No. 02, Gr. Floor, Shivalik Apartment, Plot No. 220-221,
                 Sector 6, Nerul, Navi Mumbai, Maharashtra 400706
@@ -126,7 +126,7 @@ const ContactSection = () => {
               <p className="text-black">
                 Email:{' '}
                 <a href="mailto:ardentsmile2025@gmail.com" className="text-black hover:underline">
-                  ardentsmile2025@gmail.com
+                  ardentsmiles2025@gmail.com
                 </a>
               </p>
             </motion.div>
