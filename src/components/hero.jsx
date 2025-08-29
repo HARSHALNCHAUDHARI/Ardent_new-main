@@ -40,7 +40,7 @@ const Hero = () => {
   };
 
   return (
-    <div className="relative w-full h-screen md:h-screen overflow-hidden bg-[#154367]">
+    <div id="hero" className="relative w-full h-screen md:h-screen overflow-hidden bg-[#154367]">
       <div className="absolute inset-0 z-0">
         <img
           src={back}
