@@ -17,170 +17,241 @@
     <meta name="twitter:image" content="https://www.ardentsmiles.in/assets/clinic4-C9FMnMt-.jpeg" />
     <meta name="twitter:site" content="@ArdentSmiles" />
 
+    <!-- Robots-Tag -->
+    <meta name="robots" content="index, follow">
+
+
     <!-- Canonical URL -->
     <link rel="canonical" href="https://www.ardentsmiles.in/"/>
       
 
-    <!-- Local-Business -->
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Ardent Smiles",
-        "image": "https://www.ardentsmiles.in/assets/clinic4-C9FMnMt-.jpeg",
-        "@id": "",
-        "url": "https://www.ardentsmiles.in/",
-        "telephone": "80975 92505",
-        "priceRange": "$",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Shop No. 02, Gr. Floor, Shivalik Apartment, Plot No. 220-221, Sector 6, Nerul",
-          "addressLocality": "Navi Mumbai",
-          "postalCode": "400706",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 19.0412893,
-          "longitude": 73.0098462
-        },
-        "openingHoursSpecification": [{
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "name": "Ardent Smiles",
+      "image": "https://www.ardentsmiles.in/assets/clinic4-C9FMnMt-.jpeg",
+      "@id": "https://www.ardentsmiles.in/#organization",
+      "url": "https://www.ardentsmiles.in/",
+      "telephone": "80975 92505",
+      "priceRange": "$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Shop No. 02, Gr. Floor, Shivalik Apartment, Plot No. 220-221, Sector 6, Nerul",
+        "addressLocality": "Navi Mumbai",
+        "postalCode": "400706",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 19.0412893,
+        "longitude": 73.0098462
+      },
+      "openingHoursSpecification": [
+        {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday"
-          ],
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
           "opens": "10:00",
           "closes": "20:00"
-        },{
+        },
+        {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": "Sunday",
           "opens": "10:00",
           "closes": "14:00"
-        }],
-        "sameAs": [
-          "https://www.facebook.com/ardentsmiles/",
-          "https://www.instagram.com/ardentsmiles/",
-          "https://www.youtube.com/@vjardentsmiles",
-          "https://www.threads.net/@ardentsmiles",
-          "https://x.com/ArdentSmiles",
-          "https://linktr.ee/ardentsmiles",
-          "https://www.pinterest.com/ardentsmiles/"
-        ] 
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/ardentsmiles/",
+        "https://www.instagram.com/ardentsmiles/",
+        "https://www.youtube.com/@vjardentsmiles",
+        "https://www.threads.net/@ardentsmiles",
+        "https://x.com/ArdentSmiles",
+        "https://linktr.ee/ardentsmiles",
+        "https://www.pinterest.com/ardentsmiles/"
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "33"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Dental Services",
+        "itemListElement": [
+          {
+            "@type": "OfferCatalog",
+            "name": "Restorative Services",
+            "itemListElement": [
+              { "@type": "Service", "serviceType": "Root Canal" },
+              { "@type": "Service", "serviceType": "Cosmetic Fillings" },
+              { "@type": "Service", "serviceType": "Crowns & Bridges" },
+              { "@type": "Service", "serviceType": "Dental Implants" },
+              { "@type": "Service", "serviceType": "Partial & Full Dentures" },
+              { "@type": "Service", "serviceType": "Full Mouth Rehabilitation" }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Emergency Care",
+            "itemListElement": [
+              { "@type": "Service", "serviceType": "Toothache Relief" },
+              { "@type": "Service", "serviceType": "Broken Tooth Repair" },
+              { "@type": "Service", "serviceType": "Knocked-out Tooth Treatment" },
+              { "@type": "Service", "serviceType": "Bleeding Control" },
+              { "@type": "Service", "serviceType": "Swelling Treatment" },
+              { "@type": "Service", "serviceType": "Abscess Drainage" }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Pediatric Dentistry",
+            "itemListElement": [
+              { "@type": "Service", "serviceType": "First Dental Visit for Children" },
+              { "@type": "Service", "serviceType": "Teething Help" },
+              { "@type": "Service", "serviceType": "Habit Control" },
+              { "@type": "Service", "serviceType": "Fluoride Care" },
+              { "@type": "Service", "serviceType": "Dental Sealants" },
+              { "@type": "Service", "serviceType": "Gentle Cleaning" }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Preventive Care",
+            "itemListElement": [
+              { "@type": "Service", "serviceType": "Gum Disease Treatments" },
+              { "@type": "Service", "serviceType": "Kids Dentistry" }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Cosmetic Dentistry",
+            "itemListElement": [
+              { "@type": "Service", "serviceType": "Laminates" },
+              { "@type": "Service", "serviceType": "Veneers" },
+              { "@type": "Service", "serviceType": "Teeth Whitening" },
+              { "@type": "Service", "serviceType": "Smile Designing" }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Orthodontics",
+            "itemListElement": [
+              { "@type": "Service", "serviceType": "Orthodontic Braces" },
+              { "@type": "Service", "serviceType": "Aligners" },
+              { "@type": "Service", "serviceType": "Mouth Guards" }
+            ]
+          }
+        ]
       }
-      </script>
-
-
-     <!-- FAQ Schema -->
-      <script type="FAQPage">
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
         {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Do you accept walk-in appointments?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, we do, but we recommend booking in advance to minimize your wait time and ensure the doctor is available."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How often should I visit a dentist?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It is recommended to visit a dentist every 6 months for a routine checkup and professional cleaning to maintain optimal oral health."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is root canal treatment painful?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No, root canal treatment is not painful. With modern dental techniques and local anesthesia, the procedure is performed with little to no discomfort, and it relieves the pain caused by the infected tooth."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you offer cosmetic treatments?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, we offer a range of cosmetic dental treatments, including veneers, teeth whitening, and smile designing, to help you achieve a confident smile."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you treat children?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, we provide gentle and friendly dental care for children of all ages. Our goal is to ensure a positive experience and establish good oral hygiene habits from an early age."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I book an appointment?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You can easily book an appointment by calling us at 80975 92505, sending a message on WhatsApp, or by filling out our contact form on the website. We'll confirm your appointment promptly."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you offer sedation for anxious patients?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, we understand that some patients feel anxious. We offer sedation options to ensure a comfortable, pain-free, and stress-free experience during procedures."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is your experience with dental implants?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Dr. Vivek has extensive experience in the surgical placement of dental implants. We use advanced techniques and high-quality materials to ensure a safe and successful procedure with long-lasting results."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the difference between an oral surgeon and a general dentist?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "While a general dentist handles a wide range of common dental needs, an oral and maxillofacial surgeon has specialized training in complex procedures involving the jaw, face, and mouth, such as wisdom tooth extraction, dental implants, and corrective jaw surgery. Our expertise ensures we can handle both routine and complex cases with confidence."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you provide emergency dental services?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, we do. For dental emergencies like severe toothaches, avulsed (knocked-out) teeth, or trauma, please call us immediately at 80975 92505. We will do our best to accommodate you as soon as possible."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Where is your dental clinic located?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Our clinic is located in Nerul, Navi Mumbai, at Shop No. 02, Ground Floor, Shivalik Apartment, Plot No. 220-221, Sector 6. We are easily accessible and are located near **Rajmata Jijau Udyan** and **Sea View Nerul Park**."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What are your working hours?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We are open Monday to Saturday from 10:00 AM to 8:00 PM, and on Sunday from 10:00 AM to 2:00 PM. We recommend calling in advance to confirm a specific time."
-      }
+          "@type": "Question",
+          "name": "Do you accept walk-in appointments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, we do, but we recommend booking in advance to minimize your wait time and ensure the doctor is available."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I visit a dentist?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is recommended to visit a dentist every 6 months for a routine checkup and professional cleaning to maintain optimal oral health."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is root canal treatment painful?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, root canal treatment is not painful. With modern dental techniques and local anesthesia, the procedure is performed with little to no discomfort, and it relieves the pain caused by the infected tooth."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you offer cosmetic treatments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, we offer a range of cosmetic dental treatments, including veneers, teeth whitening, and smile designing, to help you achieve a confident smile."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you treat children?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, we provide gentle and friendly dental care for children of all ages. Our goal is to ensure a positive experience and establish good oral hygiene habits from an early age."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I book an appointment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can easily book an appointment by calling us at 80975 92505, sending a message on WhatsApp, or by filling out our contact form on the website. We'll confirm your appointment promptly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you offer sedation for anxious patients?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, we understand that some patients feel anxious. We offer sedation options to ensure a comfortable, pain-free, and stress-free experience during procedures."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is your experience with dental implants?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dr. Vivek has extensive experience in the surgical placement of dental implants. We use advanced techniques and high-quality materials to ensure a safe and successful procedure with long-lasting results."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between an oral surgeon and a general dentist?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "While a general dentist handles a wide range of common dental needs, an oral and maxillofacial surgeon has specialized training in complex procedures involving the jaw, face, and mouth, such as wisdom tooth extraction, dental implants, and corrective jaw surgery. Our expertise ensures we can handle both routine and complex cases with confidence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you provide emergency dental services?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, we do. For dental emergencies like severe toothaches, avulsed (knocked-out) teeth, or trauma, please call us immediately at 80975 92505. We will do our best to accommodate you as soon as possible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is your dental clinic located?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our clinic is located in Nerul, Navi Mumbai, at Shop No. 02, Ground Floor, Shivalik Apartment, Plot No. 220-221, Sector 6. We are easily accessible and are located near **Rajmata Jijau Udyan** and **Sea View Nerul Park**."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are your working hours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We are open Monday to Saturday from 10:00 AM to 8:00 PM, and on Sunday from 10:00 AM to 2:00 PM. We recommend calling in advance to confirm a specific time."
+          }
+        }
+      ]
     }
   ]
 }
+</script>
 
-      </script>
 
       <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
