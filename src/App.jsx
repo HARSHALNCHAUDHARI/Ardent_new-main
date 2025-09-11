@@ -103,14 +103,14 @@ function App() {
         </a>
 
         {/* WhatsApp Button */}
-        <a
-          href="https://wa.me/8097592505" // Replace with actual WhatsApp number
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-green-600 text-white p-3  shadow-lg hover:bg-green-800 transition border-gradient"
-        >
-          <FaWhatsapp size={20} />
-        </a>
+                    <a
+              href="https://wa.me/918097592505" // Replace with actual WhatsApp number
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-green-600 text-white p-3  shadow-lg hover:bg-green-800 transition border-gradient"
+            >
+              <FaWhatsapp size={20} />
+            </a>
       </div>
     </div>
   );
