@@ -6,11 +6,9 @@ import Hero from "./components/hero";
 import Accordion from "./components/Faq";
 import Services from "./components/services";
 import About from "./components/about";
-import USP from "./components/usp";
 import DentistSection from "./components/dentist";
 import Testimonials from "./components/testimonials";
 import Footer from "./components/footer";
-import FooterOne from "./components/footerOne";
 import { Routes, Route } from "react-router-dom";
 import ThankYou from "./components/thankYou";
 import PatientGallery from "./components/gallery";
@@ -53,17 +51,15 @@ function App() {
             <>
               <Navbar />
               <Hero />
-              {/* <USP /> */}
               <About />
               <Services />
               <DentistSection />
-              {/* <PatientGallery /> */}
+              <PatientGallery />
               <Testimonials/>
               <Accordion />
 
               <ContactSection/>
               <Footer />
-              {/* <FooterOne /> */}
             </>
           }
         />

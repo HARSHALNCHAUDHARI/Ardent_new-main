@@ -2,6 +2,7 @@ import React from "react";
 import back from "/public/img/hero_back.png";
 import { motion } from 'framer-motion';
 
+
 const Hero = () => {
   const uspItems = [
     { icon: '🦷', number: '5+', text: 'Years Experience' },
@@ -9,6 +10,7 @@ const Hero = () => {
     { icon: '🏥', number: '50+', text: 'Procedures Offered' },
     { icon: '⭐', number: '4.9', text: 'Rated on Google' },
   ];
+
 
   const uspContainer = {
     hidden: {},
@@ -32,12 +34,14 @@ const Hero = () => {
     },
   };
 
+
   const scrollToContactForm = () => {
     const contactForm = document.getElementById("contact");
     if (contactForm) {
       contactForm.scrollIntoView({ behavior: "smooth" });
     }
   };
+
 
   return (
     <div id="hero" className="relative w-full h-screen md:h-screen overflow-hidden bg-[#154367]">
@@ -48,6 +52,7 @@ const Hero = () => {
           className="w-full h-full object-cover opacity-70"
         />
       </div>
+
 
       <div className="relative z-10 flex flex-col items-center justify-start md:justify-center w-full h-full px-5 pt-15 md:pt-0">
         <motion.div
@@ -60,10 +65,11 @@ const Hero = () => {
             initial={{ opacity: 0, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-[#DAA520] via-[#FFD700] to-[#B8860B] bg-clip-text text-transparent mb-10"
+            className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-[#DAA520] via-[#FFD700] to-[#B8860B] bg-clip-text text-transparent mb-10 leading-tight md:leading-relaxed"
           >
             Crafting Smiles with Passion
           </motion.h1>
+
 
           <motion.p
             initial={{ opacity: 0, y: 0 }}
@@ -73,6 +79,7 @@ const Hero = () => {
           >
             Brighten Your Smile with Professional Care
           </motion.p>
+
 
           {/* Call to Action Button with scroll functionality */}
           <motion.button
@@ -86,6 +93,7 @@ const Hero = () => {
             <span></span>
           </motion.button>
         </motion.div>
+
 
         {/* Desktop USP */}
         <motion.div
@@ -109,6 +117,7 @@ const Hero = () => {
             </motion.div>
           ))}
         </motion.div>
+
 
         {/* Mobile USP */}
         <motion.div
@@ -136,5 +145,6 @@ const Hero = () => {
     </div>
   );
 };
+
 
 export default Hero;
