@@ -8,20 +8,6 @@ import 'swiper/css/navigation';
 import back from "/public/img/star_back.png";
 
 const images = [
-  '/img/Gallery/1.webp',
-  '/img/Gallery/2.webp',
-  '/img/Gallery/3.webp',
-  '/img/Gallery/4.webp',
-  '/img/Gallery/5.webp',
-  '/img/Gallery/6.webp',
-  '/img/Gallery/7.webp',
-  '/img/Gallery/8.webp',
-  '/img/Gallery/9.webp',
-  '/img/Gallery/10.webp',
-  '/img/Gallery/11.webp',
-  '/img/Gallery/12.webp',
-  '/img/Gallery/13.webp',
-  '/img/Gallery/14.webp',
   '/img/Gallery/15.webp',
   '/img/Gallery/16.webp',
   '/img/Gallery/17.webp',
